@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astro Sangam Pro Maha-Kendra — Drik Siddhanta Kundali & Live Hora Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cinzel Decorative"', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', '"Noto Sans Kannada"', '"Noto Sans Telugu"', '"Noto Sans Tamil"', '"Noto Sans Malayalam"', '"Noto Sans Gujarati"', '"Noto Sans Bengali"', '"Noto Sans Gurmukhi"', '"Noto Sans Oriya"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          animation: {
+            'spin-slow': 'spin 140s linear infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'marquee': 'marqueeScroll 36s linear infinite',
+          },
+          keyframes: {
+            pulseGlow: { '0%, 100%': { opacity: 0.9, transform: 'scale(1)' }, '50%': { opacity: 1, transform: 'scale(1.03)' } },
+            marqueeScroll: { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-50%)' } }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css2/style01.css?v=6">
+
+  <!-- Arkah-style UI skin for Numerology module (CSS only, no code changed) -->
+  <style id="arkah-numerology-skin">
+    body #module-numerology{
+      --accent-primary:#a76327; --accent-secondary:#c98a4b; --accent-soft:rgba(167,99,39,.12); --accent-glow:rgba(167,99,39,.18);
+      --glass-bg:#fffdf9; --glass-border:rgba(167,99,39,.28); --glass-highlight:#fff;
+      --text-main:#2b1d12; --text-muted:#6b5744; --surface-pill:#fbf4ea; --input-bg:#ffffff;
+      color:var(--text-main);
+    }
+    body #module-numerology .glass-panel{
+      animation:none; border:1px solid var(--glass-border); border-radius:1.75rem;
+      background:#fffdf9; box-shadow:0 18px 50px -22px rgba(120,72,24,.35); backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+    }
+    body #module-numerology .glass-panel::after{display:none}
+    body #module-numerology > .glass-panel::before{display:none!important;
+      content:"\1F4BC Career & money   \1F49E Relationships   \2708\FE0F Travel   \1F3E1 Property   \2696\FE0F Legal & health   \1F9ED Your nature";
+      display:block; white-space:normal; margin:0 0 1.1rem; padding:.55rem .9rem; border-radius:999px; font-size:12.5px; font-weight:600;
+      color:#a76327; background:rgba(167,99,39,.10); border:1px solid rgba(167,99,39,.22); word-spacing:.15rem;
+    }
+    body #module-numerology h2{font-family:"Playfair Display",Georgia,serif; font-weight:800; font-size:clamp(1.5rem,3.6vw,2.1rem)!important; line-height:1.18; color:#2b1d12}
+    body #module-numerology h3,body #module-numerology h4{font-family:"Playfair Display",Georgia,serif; color:#a76327}
+    body #module-numerology .accent-text{color:#a76327}
+    body #module-numerology .muted-text,body #module-numerology p{color:#6b5744}
+    body #module-numerology .accent-gradient-bg{background:linear-gradient(135deg,#a76327,#c98a4b)!important;color:#fff;border-radius:999px;box-shadow:0 8px 20px -8px rgba(167,99,39,.6)}
+    body #module-numerology .accent-soft-bg{background:rgba(167,99,39,.12)!important}
+    body #module-numerology .surface-pill{background:#fbf4ea!important; border:1px solid rgba(167,99,39,.22)!important; border-radius:1.25rem; box-shadow:none}
+    body #module-numerology .surface-pill::before{display:none}
+    body #module-numerology .bg-black\/5{background:#f6ecde!important; border-radius:1rem}
+    body #module-numerology .border-black\/10,body #module-numerology .divide-black\/5>:not([hidden])~:not([hidden]){border-color:rgba(167,99,39,.2)!important}
+    body #module-numerology .themed-input,body #module-numerology input{background:#fff!important;color:#2b1d12!important;border:1px solid rgba(167,99,39,.35)!important;border-radius:.9rem}
+    body #module-numerology .themed-input:focus,body #module-numerology input:focus{border-color:#a76327!important;box-shadow:0 0 0 3px rgba(167,99,39,.18)}
+    body #module-numerology label{text-transform:uppercase;letter-spacing:.05em;font-size:11px;color:#6b5744}
+    body #module-numerology button.accent-gradient-bg{min-height:46px;font-size:.95rem}
+    body #module-numerology th{color:#a76327}
+    body[data-theme] #module-numerology .text-emerald-700{color:#047857!important}
+    body[data-theme] #module-numerology .text-rose-700{color:#be123c!important}
+    body[data-theme] #module-numerology .text-amber-700{color:#b45309!important}
+    body[data-theme] #module-numerology .text-sky-700{color:#0369a1!important}
+    body[data-theme] #module-numerology .text-pink-700{color:#be185d!important}
+    body #module-numerology .tilt-card:hover,body #module-numerology .surface-pill:hover{transform:none;border-color:#a76327!important}
+  </style>
+
+  <!-- Arkah-style layout + animation add-on (additive; no existing code changed) -->
+  <style id="arkah-numerology-motion">
+    @keyframes akUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes akShine{0%{transform:translateX(-130%) skewX(-20deg)}60%,100%{transform:translateX(230%) skewX(-20deg)}}
+    @keyframes akPulse{0%,100%{box-shadow:0 8px 20px -8px rgba(167,99,39,.55)}50%{box-shadow:0 10px 30px -6px rgba(167,99,39,.9)}}
+    @keyframes akFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    @keyframes akOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    .ak-hero{margin:0 0 1.2rem;padding:0 .25rem}
+    .ak-crumb{font-size:12.5px;color:#8a735c;margin-bottom:.6rem;animation:akUp .5s both}
+    .ak-eyebrow{display:inline-block;font:700 11.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#a76327;background:rgba(167,99,39,.12);padding:.3rem .8rem;border-radius:999px;animation:akUp .55s .08s both}
+    .ak-hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:.6rem 0 .4rem;color:var(--text-main);animation:akUp .6s .15s both}
+    .ak-hero h1 em{font-style:italic;background:linear-gradient(100deg,#a76327,#d9a066,#a76327);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:akShine2 5s linear infinite}
+    @keyframes akShine2{to{background-position:-200% 0}}
+    .ak-hero p{max-width:620px;color:var(--text-muted);animation:akUp .6s .22s both}
+    .ak-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+    .ak-chips span{font-size:13px;font-weight:600;padding:.35rem .85rem;border-radius:999px;background:#fff;border:1px solid rgba(167,99,39,.28);color:#6b4a2a;animation:akUp .5s both,akFloat 4s ease-in-out infinite;transition:background .2s,transform .2s}
+    .ak-chips span:nth-child(1){animation-delay:.3s,.3s}.ak-chips span:nth-child(2){animation-delay:.36s,.5s}.ak-chips span:nth-child(3){animation-delay:.42s,.7s}.ak-chips span:nth-child(4){animation-delay:.48s,.9s}.ak-chips span:nth-child(5){animation-delay:.54s,1.1s}.ak-chips span:nth-child(6){animation-delay:.6s,1.3s}
+    .ak-chips span:hover{background:rgba(167,99,39,.12)}
+    /* form: dropdown trio like the reference */
+    .ak-hide{position:absolute!important;opacity:0!important;pointer-events:none!important;height:1px!important;min-height:0!important;width:1px!important}
+    .ak-dob{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:.5rem}
+    .ak-dob select{width:100%;min-height:44px;padding:.5rem .75rem;border-radius:.9rem;background:#fff;color:#2b1d12;border:1px solid rgba(167,99,39,.35);font:inherit;font-size:15px;transition:border-color .2s,box-shadow .2s}
+    .ak-dob select:focus{outline:none;border-color:#a76327;box-shadow:0 0 0 3px rgba(167,99,39,.18)}
+    #module-numerology .glass-panel > div:first-child > div:first-child{display:none}
+    #module-numerology .glass-panel > div:first-child{justify-content:flex-end}
+    /* motion */
+    @media (prefers-reduced-motion:no-preference){
+      [data-ak]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+      [data-ak].ak-in{opacity:1;transform:none}
+      #module-numerology button.accent-gradient-bg{position:relative;overflow:hidden;animation:akPulse 3s ease-in-out infinite;transition:transform .2s}
+      #module-numerology button.accent-gradient-bg::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:akShine 3.6s ease-in-out infinite}
+      #module-numerology button.accent-gradient-bg:hover{transform:translateY(-2px)}
+      #module-numerology button.accent-gradient-bg:active{transform:scale(.97)}
+      #numerology-summary-cards>*,#numerology-grid-3x3>*,#num-bday-antar-strip>*,#numerology-dasha-grid>*,#num-antar-tbody>*,#num-pratyantar-tbody>*{animation:akUp .5s both}
+      :is(#numerology-summary-cards,#numerology-grid-3x3,#num-bday-antar-strip,#numerology-dasha-grid,#num-antar-tbody)>:nth-child(2){animation-delay:.06s}
+      :is(#numerology-summary-cards,#numerology-grid-3x3,#num-bday-antar-strip,#numerology-dasha-grid,#num-antar-tbody)>:nth-child(3){animation-delay:.12s}
+      :is(#numerology-grid-3x3,#num-bday-antar-strip,#numerology-dasha-grid,#num-antar-tbody)>:nth-child(4){animation-delay:.18s}
+      :is(#numerology-grid-3x3,#num-bday-antar-strip,#numerology-dasha-grid,#num-antar-tbody)>:nth-child(5){animation-delay:.24s}
+      :is(#numerology-grid-3x3,#numerology-dasha-grid,#num-antar-tbody)>:nth-child(n+6){animation-delay:.3s}
+      #module-numerology .glass-panel,.ak-card{transition:transform .3s,box-shadow .3s,opacity .7s,transform .7s}
+    }
+    .ak-card:hover{transform:translateY(-5px)!important;box-shadow:0 24px 50px -20px rgba(120,72,24,.5)}
+    .ak-sec{margin-top:1.5rem}
+    .ak-sec h2{margin-bottom:.8rem}
+    .ak-steps,.ak-feat,.ak-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    @media(max-width:760px){.ak-steps,.ak-feat,.ak-tools{grid-template-columns:1fr}}
+    .ak-card{background:#fffdf9;border:1px solid rgba(167,99,39,.25);border-radius:1.5rem;padding:1.2rem;color:#2b1d12;box-shadow:0 14px 40px -24px rgba(120,72,24,.4)}
+    .ak-card h3{font:800 1.05rem "Playfair Display",serif;color:#a76327;margin:.2rem 0 .3rem}
+    .ak-card p{font-size:14px;color:#6b5744;margin:0}
+    .ak-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#a76327,#c98a4b);color:#fff;font:700 14px "JetBrains Mono",monospace}
+    .ak-cta{text-align:center;padding:1.6rem;background:linear-gradient(160deg,#fffdf9,#f6ecde)}
+    .ak-cta a{display:inline-block;margin:.8rem .3rem 0;padding:.7rem 1.3rem;border-radius:999px;background:linear-gradient(135deg,#a76327,#c98a4b);color:#fff;font-weight:700;text-decoration:none;transition:transform .2s}
+    .ak-cta a:hover{transform:translateY(-2px)}
+    .ak-faq details{background:#fffdf9;border:1px solid rgba(167,99,39,.25);border-radius:1.1rem;margin-bottom:.6rem;padding:.2rem 1rem;color:#2b1d12}
+    .ak-faq summary{cursor:pointer;list-style:none;padding:.8rem 0;font-weight:650;display:flex;justify-content:space-between;gap:1rem}
+    .ak-faq summary::-webkit-details-marker{display:none}
+    .ak-faq summary::after{content:"+";color:#a76327;font-size:1.3rem;line-height:1;transition:transform .3s}
+    .ak-faq details[open] summary::after{transform:rotate(45deg)}
+    .ak-faq details[open] p{animation:akOpen .35s both}
+    .ak-faq details p{margin:0 0 .9rem;font-size:14px;color:#6b5744}
+  </style>
+  <script id="arkah-numerology-addon">
+  document.addEventListener('DOMContentLoaded',function(){
+    var sec=document.getElementById('module-numerology');if(!sec)return;
+    var panel=sec.querySelector(':scope > .glass-panel');if(!panel)return;
+    var hero=document.createElement('div');hero.className='ak-hero';hero.setAttribute('data-ak','');
+    hero.innerHTML='<div class="ak-crumb">Home › Tools › Yearly Numerology Prediction</div><span class="ak-eyebrow">Free · birthday to birthday · 30 seconds</span><h1>Yearly Numerology <em>Prediction</em></h1><p>What your Mahadasha and Antardasha bring this year and next, read from your own Vedic numerology grid.</p><div class="ak-chips"><span>💼 Career &amp; money</span><span>💞 Relationships</span><span>✈️ Travel</span><span>🏡 Property</span><span>⚖️ Legal &amp; health</span><span>🧭 Your nature</span></div>';
+    sec.insertBefore(hero,panel);
+    /* Day / Month / Year dropdowns that drive the existing date input */
+    var dob=document.getElementById('num-dob-input');
+    if(dob){
+      var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+      var w=document.createElement('div');w.className='ak-dob';
+      function mk(label,n,fn){var s=document.createElement('select');s.setAttribute('aria-label',label);s.add(new Option(label,''));for(var i=0;i<n;i++){var o=fn(i);s.add(new Option(o[1],o[0]))}return s}
+      var dd=mk('Day',31,function(i){return[i+1,i+1]}),mm=mk('Month',12,function(i){return[i+1,M[i]]});
+      var yr=new Date().getFullYear(),yy=mk('Year',yr-1925,function(i){return[yr-i,yr-i]});
+      w.append(dd,mm,yy);dob.parentNode.insertBefore(w,dob);dob.classList.add('ak-hide');
+      var p2=function(n){return('0'+n).slice(-2)};
+      function push(){if(dd.value&&mm.value&&yy.value){var v=yy.value+'-'+p2(mm.value)+'-'+p2(dd.value);if(dob.value!==v){dob.value=v;dob.dispatchEvent(new Event('change',{bubbles:true}))}}}
+      [dd,mm,yy].forEach(function(e){e.addEventListener('change',push)});
+      setInterval(function(){var v=dob.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v)){var a=v.split('-');if(yy.value!=+a[0]||mm.value!=+a[1]||dd.value!=+a[2]){yy.value=+a[0];mm.value=+a[1];dd.value=+a[2]}}},600);
+    }
+    /* Lower sections in the reference page order */
+    var low=document.createElement('div');
+    low.innerHTML='<div class="ak-sec" data-ak><h2>How your yearly prediction is read</h2><div class="ak-steps">'
+    +'<div class="ak-card"><span class="ak-n">1</span><h3>Your birth grid</h3><p>Day, month and the last two year digits fill the 3×3 grid with Destiny and Basic numbers. Filled seats are strengths; empty seats are lessons.</p></div>'
+    +'<div class="ak-card"><span class="ak-n">2</span><h3>Mahadasha &amp; Antardasha</h3><p>Mahadasha starts at your Basic Number and runs 1–9 years each. Antardasha changes on every birthday.</p></div>'
+    +'<div class="ak-card"><span class="ak-n">3</span><h3>Balance &amp; yogas</h3><p>A dasha number on an empty seat shows its best; on a repeated number it piles up. Pairs like 4-7 or 5-8 switch on yogas.</p></div></div></div>'
+    +'<div class="ak-sec" data-ak><div class="ak-card ak-cta"><h2>Your year is mapped. Now turn it into a plan.</h2><div class="ak-feat" style="text-align:left;margin-top:.8rem"><div class="ak-card"><h3>📅 5-Year Timing</h3><p>Windows that favour career, marriage, property and travel.</p></div><div class="ak-card"><h3>🔢 Your Full Grid</h3><p>Every yoga in your chart, not just this year’s.</p></div><div class="ak-card"><h3>🛡️ Practical Remedies</h3><p>Simple practices matched to your own grid.</p></div></div><a href="#">📅 Book a Numerology Reading</a></div></div>'
+    +'<div class="ak-sec ak-faq" data-ak><h2>Frequently asked questions</h2>'
+    +'<details><summary>How does a yearly numerology prediction work?</summary><p>It combines your birth grid with the Mahadasha and Antardasha active between two birthdays.</p></details>'
+    +'<details><summary>What is a yoga in numerology?</summary><p>A number pair or triple that, when active, colours an area of life such as travel, property or disputes.</p></details>'
+    +'<details><summary>What is Pratyantar Dasha?</summary><p>A finer sub-period inside each Antardasha, useful for pinpointing timing.</p></details>'
+    +'</div>';
+    while(low.firstChild)sec.appendChild(low.firstChild);
+    /* Scroll reveal */
+    var els=sec.querySelectorAll('[data-ak],:scope > .glass-panel');
+    els.forEach(function(e){e.setAttribute('data-ak','')});
+    if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(function(e){e.classList.add('ak-in')});return}
+    var io=new IntersectionObserver(function(r){r.forEach(function(x){if(x.isIntersecting){x.target.classList.add('ak-in');io.unobserve(x.target)}})},{threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+  });
+  </script>
+
+  <!-- Arkah-style HOME screen + 3-path routing (additive; no existing code changed) -->
+  <link rel="stylesheet" href="css2/style02.css?v=6">
+  <script src="js2/script01.js?v=6"></script>
+
+  <!-- Arkah-style ABOUT page (additive; original About markup is kept, only hidden by CSS) -->
+  <style id="arkah-about-style">
+    html:has(body[data-ak-cat="about"]),body[data-ak-cat="about"]{background:#f6f1e7!important}
+    body[data-ak-cat="about"] :is(#top-controls,#celestial-canvas,#mandala-backdrop){display:none!important}
+    body[data-ak-cat="about"] #app-widescreen-frame{background:#f6f1e7}
+    #module-about>*:not(#akh-about){display:none!important}
+    #akh-about{width:100%;max-width:780px;margin:0 auto;padding:34px 18px 90px;color:#2c2823;font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.65}
+    #akh-about .bc{font-size:12px;color:#6b5744;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+    #akh-about .bc a{cursor:pointer}#akh-about .bc a:hover{color:#a76327}
+    #akh-about h1{font:800 clamp(2.2rem,6vw,3.1rem)/1.1 "Playfair Display",Georgia,serif;text-align:center;margin:0 0 12px;color:#2c2823}
+    #akh-about h1 span{background:linear-gradient(100deg,#a76327,#cf9a5c,#a76327);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:akShine2 6s linear infinite}
+    #akh-about .sub{text-align:center;color:#6b5744;font-size:17px;max-width:560px;margin:0 auto 40px}
+    #akh-about .ph{position:relative;width:min(300px,78%);aspect-ratio:4/5;margin:0 auto 38px;border-radius:26px;overflow:hidden;border:1px solid #dccfb8;box-shadow:0 30px 60px -28px rgba(44,40,35,.55);background:#f0e8dc}
+    #akh-about .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform .6s}
+    #akh-about .ph:hover img{transform:scale(1.03)}
+    #akh-about .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;text-align:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;background:linear-gradient(transparent,rgba(44,40,35,.7))}
+    #akh-about .jr{background:#f0e8dc;border:1px solid #dccfb8;border-radius:22px;padding:34px 34px 26px;margin-bottom:30px}
+    #akh-about h2,#akh-about h3{font-family:"Playfair Display",Georgia,serif;font-weight:800;margin:0 0 10px;color:#2c2823}
+    #akh-about h2{font-size:1.6rem;margin-bottom:12px}#akh-about h3{font-size:1.25rem}
+    #akh-about p{color:#5a4a3a;font-size:14.5px;margin:0 0 16px}
+    #akh-about .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:38px}
+    @media(max-width:640px){#akh-about .two{grid-template-columns:1fr}#akh-about .jr{padding:24px 22px 12px}}
+    #akh-about .cd{background:#f9f4ec;border:1px solid #e0d3bd;border-radius:18px;padding:22px;box-shadow:0 14px 26px -16px rgba(120,72,24,.45);transition:transform .3s,box-shadow .3s}
+    #akh-about .cd:hover{transform:translateY(-5px);box-shadow:0 24px 36px -18px rgba(120,72,24,.5)}
+    #akh-about .cd p{margin:0}
+    #akh-about .qt{text-align:center;font-style:italic;color:#6b5744;font-size:16px;max-width:620px;margin:0 auto 18px}
+    #akh-about .sg{text-align:center;font-weight:700;font-size:14px}
+    @media(prefers-reduced-motion:no-preference){
+      #akh-about>*{animation:akUp .7s cubic-bezier(.22,1,.36,1) both}
+      #akh-about>:nth-child(2){animation-delay:.08s}#akh-about>:nth-child(3){animation-delay:.16s}#akh-about>:nth-child(4){animation-delay:.26s}
+      #akh-about>:nth-child(5){animation-delay:.38s}#akh-about>:nth-child(6){animation-delay:.5s}#akh-about>:nth-child(7){animation-delay:.58s}
+    }
+  </style>
+  <script id="arkah-about-script">
+  document.addEventListener('DOMContentLoaded',function(){
+    var sec=document.getElementById('module-about');if(!sec)return;
+    var a=document.createElement('div');a.id='akh-about';
+    a.innerHTML='<div class="bc"><a data-akhome>Home</a><span>›</span><span>About</span></div>'
+    +'<h1>About <span>Acharya</span></h1><p class="sub">A journey of learning Parashari Jyotish and helping others read their own charts.</p>'
+    +'<figure class="ph"><img src="assets2/img-ee39c6f7.jpg" alt="Acharya at a temple" loading="lazy"><figcaption>Acharya</figcaption></figure>'
+    +'<div class="jr"><h2>My Journey</h2><p>In 2015, my uncle predicted that there was some Dosha in my Kundli, and told me that I would not be able to do anything in my life. From that day, I started learning Vedic astrology and realised something surprising: the doshas in my chart actually helped me succeed.</p>'
+    +'<p>I noticed that successful people often have more doshas than yogas in their charts. I spent 9 years studying and teaching the Parashari system, reading thousands of charts, until I could compress the essential rules into a practical path. That is how Astro Sangam Pro Maha-Kendra was created.</p></div>'
+    +'<div class="two"><div class="cd"><h3>My Mission</h3><p>To help learners and practitioners stop wasting years on scattered techniques and start predicting reliably, faster, with the essential Parashari rules gathered into one practical path.</p></div>'
+    +'<div class="cd"><h3>My Approach</h3><p>I teach Parashari Jyotish as a structured decision science, not fear-mongering or guesswork, combining D1–D60 Vargas, Vimshottari Dasha and real-time Hora timing for clear, verifiable predictions.</p></div></div>'
+    +'<p class="qt">“The doshas in my chart actually helped me succeed.”</p><div class="sg">– Acharya</div>';
+    sec.insertBefore(a,sec.firstChild);
+    a.addEventListener('click',function(e){if(e.target.closest('[data-akhome]')){var b=document.getElementById('akh-back');if(b)b.click()}});
+  });
+  </script>
+
+  <!-- Arkah-style SITE THEME: home-screen colours for the whole app (CSS only; other themes untouched) -->
+  <style id="arkah-site-theme">
+    html:has(body[data-theme="aurora-prism"]){background:#f6f1e7}
+    body[data-theme="aurora-prism"]{
+      --bg-primary:#f6f1e7; --bg-secondary:#efe6d6; --nebula-a:rgba(167,99,39,.08); --nebula-b:rgba(201,138,75,.08);
+      --accent-primary:#a76327; --accent-secondary:#c98a4b; --accent-soft:rgba(167,99,39,.12); --accent-glow:rgba(167,99,39,.16);
+      --glass-bg:#fbf7ee; --glass-chart-bg:#fbf7ee; --glass-border:rgba(167,99,39,.28); --glass-highlight:#ffffff;
+      --text-main:#2c2823; --text-muted:#6b5744; --surface-pill:#f3eadb; --chart-stroke:#a76327; --chart-fill:rgba(167,99,39,.07);
+      --input-bg:#ffffff; --planet-orbit-alpha:.3;
+      background-color:#f6f1e7; color:#2c2823;
+    }
+    body[data-theme="aurora-prism"] #celestial-canvas,body[data-theme="aurora-prism"] #mandala-backdrop{display:none!important}
+    body[data-theme="aurora-prism"] .glass-panel,body[data-theme="aurora-prism"] .glass-chart-box{
+      animation:none; background:#fbf7ee; border:1px solid #e3d5bd;
+      box-shadow:0 20px 40px -28px rgba(120,72,24,.55); backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+    }
+    body[data-theme="aurora-prism"] .glass-chart-box::before{display:none}
+    body[data-theme="aurora-prism"] #top-controls{background:rgba(248,244,236,.94); border-width:0 0 1px; border-bottom:1px solid #e3d5bd; box-shadow:none}
+    body[data-theme="aurora-prism"] .surface-pill{background:#f3eadb; border:1px solid #e3d5bd; box-shadow:none}
+    body[data-theme="aurora-prism"] .surface-pill::before{display:none}
+    body[data-theme="aurora-prism"] .surface-pill:hover,body[data-theme="aurora-prism"] .tilt-card:hover{border-color:#a76327; transform:translateY(-2px)}
+    body[data-theme="aurora-prism"] .accent-gradient-bg{background:linear-gradient(135deg,#a76327,#c98a4b)!important; color:#fff}
+    body[data-theme="aurora-prism"] .accent-soft-bg{background:rgba(167,99,39,.12)}
+    body[data-theme="aurora-prism"] .accent-text{color:#a76327}
+    body[data-theme="aurora-prism"] .muted-text,body[data-theme="aurora-prism"] p{color:#6b5744}
+    body[data-theme="aurora-prism"] h1,body[data-theme="aurora-prism"] h2,body[data-theme="aurora-prism"] h3{color:#2c2823}
+    body[data-theme="aurora-prism"] h3.accent-text,body[data-theme="aurora-prism"] h4.accent-text,body[data-theme="aurora-prism"] h2.accent-text{color:#a76327}
+    body[data-theme="aurora-prism"] input,body[data-theme="aurora-prism"] select,body[data-theme="aurora-prism"] textarea,body[data-theme="aurora-prism"] .themed-input{background:#fff!important; color:#2c2823!important; border:1px solid rgba(167,99,39,.35)!important}
+    body[data-theme="aurora-prism"] .themed-input option,body[data-theme="aurora-prism"] select option{background:#fff; color:#2c2823}
+    body[data-theme="aurora-prism"] input:focus,body[data-theme="aurora-prism"] select:focus,body[data-theme="aurora-prism"] textarea:focus{border-color:#a76327!important; box-shadow:0 0 0 3px rgba(167,99,39,.18)}
+    body[data-theme="aurora-prism"] .bg-black\/5{background:#f1e7d6}
+    body[data-theme="aurora-prism"] .border-black\/10{border-color:rgba(167,99,39,.22)!important}
+    body[data-theme="aurora-prism"] .divide-black\/5>:not([hidden])~:not([hidden]){border-color:rgba(167,99,39,.16)!important}
+    body[data-theme="aurora-prism"] .text-emerald-700{color:#047857!important}
+    body[data-theme="aurora-prism"] .text-rose-700{color:#be123c!important}
+    body[data-theme="aurora-prism"] .text-amber-700{color:#b45309!important}
+    body[data-theme="aurora-prism"] .text-sky-700{color:#0369a1!important}
+    body[data-theme="aurora-prism"] .text-pink-700{color:#be185d!important}
+    body[data-theme="aurora-prism"] ::selection{background:rgba(167,99,39,.25)}
+  </style>
+
+  <!-- Arkah-style TESTIMONIALS page styles (additive) -->
+  <style id="arkah-testimonials-style">
+    body[data-ak-cat="testimonials"] :is(#top-controls,#celestial-canvas,#mandala-backdrop){display:none!important}
+    .akh-va{display:inline-block;margin:26px 0 0;font-size:13px;font-weight:700;color:#a76327;cursor:pointer}.akh-va:hover{text-decoration:underline}
+    #akh-testi{width:100%;max-width:1040px;margin:0 auto;padding:34px 18px 90px;color:#2c2823;font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6;text-align:center}
+    #akh-testi .bc{font-size:12px;color:#6b5744;display:flex;align-items:center;gap:12px;margin-bottom:6px}#akh-testi .bc a{cursor:pointer}#akh-testi .bc a:hover{color:#a76327}
+    #akh-testi h1{font:800 clamp(2.1rem,5.6vw,3rem)/1.12 "Playfair Display",Georgia,serif;margin:0 0 12px;color:#2c2823}
+    #akh-testi h1 span{background:linear-gradient(100deg,#a76327,#cf9a5c,#a76327);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:akShine2 6s linear infinite}
+    #akh-testi .sub{max-width:540px;margin:0 auto 14px;color:#6b5744;font-size:16px}
+    .akh-fl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 24px}
+    .akh-fl button{font:600 12.5px "Plus Jakarta Sans",sans-serif;padding:6px 14px;border-radius:99px;border:1px solid #e0d0b3;background:#fbf7ee;color:#6b5744;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+    .akh-fl button:hover{transform:translateY(-2px);border-color:#a76327}.akh-fl button.on{background:#a76327;border-color:#a76327;color:#fff}
+    .akh-tg2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+    @media(max-width:900px){.akh-tg2{grid-template-columns:1fr 1fr}}@media(max-width:600px){.akh-tg2{grid-template-columns:1fr}}
+    #akh-testi .akh-ts p{display:block;-webkit-line-clamp:unset;overflow:visible}
+    @media(prefers-reduced-motion:no-preference){.akh-tg2 .akh-ts{animation:akUp .5s both}.akh-tg2 .akh-ts:nth-child(2){animation-delay:.06s}.akh-tg2 .akh-ts:nth-child(3){animation-delay:.12s}.akh-tg2 .akh-ts:nth-child(4){animation-delay:.18s}.akh-tg2 .akh-ts:nth-child(5){animation-delay:.24s}.akh-tg2 .akh-ts:nth-child(n+6){animation-delay:.3s}}
+    #akh-testi .join{margin-top:44px}#akh-testi .join h3{font:800 1.25rem "Playfair Display",serif;margin:0 0 8px;color:#2c2823}#akh-testi .join p{max-width:400px;margin:0 auto 16px;font-size:13px;color:#6b5744}
+  </style>
+
+  <!-- Arkah-style YEARLY page styles (additive) -->
+  <link rel="stylesheet" href="css2/style03.css?v=6">
+
+<!-- ROYAL PURPLE MANDALA HOME BACKGROUND (additive; affects only the #ak-home screen) -->
+<style id="akh-royal-style">
+  /* ---------- deep purple backdrop with a soft violet glow, like the reference ---------- */
+  #ak-home{background:radial-gradient(ellipse 80% 48% at 50% 92%,rgba(233,176,92,.22) 0,rgba(233,176,92,0) 72%),#f8f4ec!important;color:#2c2823}
+  #ak-home::before,#ak-home::after{display:none!important}
+
+  #akh-royal{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:paint}
+  #akh-royal *{pointer-events:none}
+
+  /* centre glow behind the mandala */
+  #akh-royal .rg-core{position:absolute;left:50%;top:48%;width:min(78vmax,1000px);height:min(78vmax,1000px);margin:calc(min(78vmax,1000px) / -2) 0 0 calc(min(78vmax,1000px) / -2);border-radius:50%;background:radial-gradient(closest-side,rgba(233,176,92,.30),rgba(233,176,92,0))}
+
+  /* the mandala: bright at the top, fading toward the bottom and the outer edge */
+  #akh-royal .rg-mand{--ms:clamp(760px,92vmax,1500px);opacity:.3;position:absolute;left:50%;top:48%;width:var(--ms);height:var(--ms);margin:calc(var(--ms) / -2) 0 0 calc(var(--ms) / -2);
+    -webkit-mask-image:radial-gradient(closest-side,#000 0,#000 52%,rgba(0,0,0,.5) 78%,rgba(0,0,0,0) 100%);
+            mask-image:radial-gradient(closest-side,#000 0,#000 52%,rgba(0,0,0,.5) 78%,rgba(0,0,0,0) 100%)}
+  #akh-royal .rg-mand .fade{position:absolute;inset:0;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 36%,rgba(0,0,0,.5) 60%,rgba(0,0,0,.16) 100%);
+            mask-image:linear-gradient(to bottom,#000 0,#000 36%,rgba(0,0,0,.5) 60%,rgba(0,0,0,.16) 100%)}
+  #akh-royal .rg-mand svg{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
+
+  /* floating sparks + twinkles in the same peach-gold */
+  #akh-royal .rg-star{position:absolute;left:var(--x);top:var(--y);width:var(--s);color:#d9a02f;opacity:.4}
+  #akh-royal .rg-star svg{display:block;width:100%}
+  #akh-royal .rg-spark{position:absolute;bottom:-14px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff0c4 0,#f0b64a 42%,rgba(240,182,74,0) 72%);opacity:0}
+
+  /* ---------- Hindu temple at the bottom ---------- */
+  #akh-royal .rg-rays{position:absolute;left:50%;bottom:-60vmax;width:120vmax;height:120vmax;margin-left:-60vmax;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(233,176,92,.26) 0 3deg,rgba(233,176,92,0) 3deg 11deg);-webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 45%,transparent 72%);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 45%,transparent 72%);opacity:.55;will-change:transform}
+  #akh-royal .rg-hearth{position:absolute;left:50%;bottom:-16vh;width:min(110vmax,1400px);height:min(58vmax,780px);margin-left:calc(min(110vmax,1400px) / -2);background:radial-gradient(closest-side,rgba(240,182,74,.36),rgba(240,182,74,0))}
+  #akh-royal .rg-temple{position:absolute;left:0;bottom:0;width:100%;display:block;opacity:.62}
+  #akh-royal .rg-flame{transform-box:fill-box;transform-origin:50% 100%}
+  #akh-royal .rg-door{opacity:.55}
+  #akh-royal .rg-flag{transform-box:view-box}
+  @media(prefers-reduced-motion:no-preference){
+    #akh-royal .rg-core{animation:rgBreath 9s ease-in-out infinite alternate}
+    #akh-royal .rg-hearth{animation:rgBreath 6s ease-in-out infinite alternate}
+    #akh-royal .rg-rays{animation:rgSpin 240s linear infinite}
+    #akh-royal .rg-fan{animation:rgFanSway 5.5s ease-in-out infinite alternate}
+    #akh-royal .rg-eyes{animation:rgEye 2.8s ease-in-out infinite alternate}
+    #akh-royal .rg-head{animation:rgHead 3.6s ease-in-out infinite alternate}
+    #akh-royal .rg-crest{animation:rgCrest 2s ease-in-out infinite alternate}
+    #akh-royal .rg-flame{animation:rgFlame .9s ease-in-out infinite alternate}
+    #akh-royal .rg-door{animation:rgDoor 3.6s ease-in-out infinite alternate}
+    #akh-royal .rg-flag{animation:rgFlag 1.9s ease-in-out infinite alternate}
+    #akh-royal .rg-mand{animation:rgRoam 90s ease-in-out infinite}
+    #akh-royal .rg-mand .l1{animation:rgSpin 140s linear infinite}
+    #akh-royal .rg-mand .l2{animation:rgSpin 200s linear infinite reverse}
+    #akh-royal .rg-mand .l3{animation:rgSpin 260s linear infinite}
+    #akh-royal .rg-mand .l4{animation:rgSpin 320s linear infinite reverse}
+    #akh-royal .rg-mand .l5{animation:rgSpin 380s linear infinite}
+    #akh-royal .rg-mand .l6{animation:rgSpin 440s linear infinite reverse}
+    #akh-royal .rg-star{animation:rgTwinkle var(--d) ease-in-out var(--dl) infinite}
+    #akh-royal .rg-spark{animation:rgRise var(--d) linear var(--dl) infinite}
+  }
+  @keyframes rgBreath{from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1.05)}}
+  @keyframes rgFlame{from{transform:scale(1,1) skewX(0deg);opacity:1}to{transform:scale(.8,1.2) skewX(5deg);opacity:.8}}
+  @keyframes rgFanSway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+  @keyframes rgEye{from{opacity:.5}to{opacity:1}}
+  @keyframes rgHead{from{transform:rotate(-3deg)}to{transform:rotate(3.5deg)}}
+  @keyframes rgCrest{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+  @keyframes rgDoor{from{opacity:.32}to{opacity:.9}}
+  @keyframes rgFlag{0%{transform:scaleX(1) skewY(0deg)}50%{transform:scaleX(.8) skewY(-6deg)}100%{transform:scaleX(1.06) skewY(5deg)}}
+  @keyframes rgRoam{0%,100%{transform:translate3d(0,0,0)}22%{transform:translate3d(max(30vw,220px),-18vh,0)}46%{transform:translate3d(max(34vw,240px),20vh,0)}72%{transform:translate3d(calc(-1 * max(30vw,220px)),22vh,0)}90%{transform:translate3d(calc(-1 * max(34vw,240px)),-16vh,0)}}
+  @keyframes rgSpin{to{transform:rotate(360deg)}}
+  @keyframes rgTwinkle{0%,100%{transform:scale(.4) rotate(0deg);opacity:.08}50%{transform:scale(1) rotate(45deg);opacity:.75}}
+  @keyframes rgRise{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.85}50%{transform:translate3d(var(--dx),-55vh,0)}90%{opacity:.4}100%{transform:translate3d(calc(var(--dx) * -.6),-112vh,0);opacity:0}}
+  @media print{#akh-royal{display:none!important}}
+</style>
+<script src="js2/script02.js?v=6"></script>
+<style id="temple-bg-css">
+    /* All old animated backgrounds hidden; single static Ram Mandir background */
+    #celestial-canvas,#mandala-backdrop,#akh-royal,.rg-temple,.rg-tplbox,.rg-star,.rg-spark{display:none!important}
+    #ak-home::before,#ak-home::after,#app-widescreen-frame::before,#app-widescreen-frame::after{display:none!important;content:none!important}
+    html.ak-home-on,html.ak-home-on body{background:#f8f4ec!important}
+    html.ak-home-on #ak-home{background:transparent!important}
+    #temple-bg{position:fixed;left:0;right:0;top:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden;background:#f8f4ec}
+    #temple-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+    html:not(.ak-home-on) #temple-bg{display:none!important}
+    @media print{#temple-bg{display:none!important}}
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased" data-theme="aurora-prism">
+  <div id="temple-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="video/home-bg-poster.jpg" disablepictureinpicture>
+      <source src="video/home-bg.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Subtle Moving Planetary Solar System & Starfield Background -->
+  <canvas id="celestial-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Sacred Geometry Mandala Backdrop -->
+  <div id="mandala-backdrop" class="fixed inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden opacity-15">
+    <svg viewBox="0 0 700 700" class="w-[900px] h-[900px] max-w-none animate-spin-slow">
+      <circle cx="350" cy="350" r="338" fill="none" stroke="var(--accent-primary)" stroke-width="1" stroke-dasharray="6 4" />
+      <circle cx="350" cy="350" r="298" fill="none" stroke="var(--accent-primary)" stroke-width="0.8" />
+      <circle cx="350" cy="350" r="245" fill="none" stroke="var(--accent-primary)" stroke-width="1" />
+      <circle cx="350" cy="350" r="170" fill="none" stroke="var(--accent-primary)" stroke-width="0.7" />
+      <g id="mandala-spokes" stroke="var(--accent-primary)" stroke-width="0.75" fill="none"></g>
+    </svg>
+  </div>
+
+  <!-- Main Application Wrapper -->
+  <div id="app-widescreen-frame" class="relative z-10 min-h-screen w-full max-w-full overflow-x-hidden mx-auto flex flex-col justify-between transition-all duration-300">
+
+    <!-- AstroAnsh-Style Clean Floating Navigation Header -->
+    <header id="top-controls" class="sticky top-0 z-30 glass-panel border-b border-t-0 border-x-0 rounded-none px-3 py-2.5 sm:px-6 w-full max-w-full">
+      <div class="w-full max-w-[1600px] mx-auto flex flex-col gap-2">
+        <!-- Top Row: Brand Logo & Global Controls -->
+        <div class="w-full flex flex-wrap items-center justify-between gap-2">
+          <!-- Brand Logo -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-full accent-gradient-bg flex items-center justify-center text-white font-display font-black text-base shadow-md shrink-0">
+              ॐ
+            </div>
+            <div class="leading-tight min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-serif text-base sm:text-lg font-extrabold tracking-tight truncate">Astro <span class="accent-text">Sangam</span></span>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full accent-soft-bg accent-text shrink-0">PRO</span>
+              </div>
+              <p class="text-[10px] muted-text hidden sm:block truncate">
+                Drik Siddhanta Ephemeris • Parashari Jyotish
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Controls -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Ephemeris Verify -->
+            <button onclick="openEphemerisModal()" class="px-2.5 py-1.5 rounded-full surface-pill text-[11px] font-semibold flex items-center gap-1.5 hover:border-amber-600 transition">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+              <span>Drik Verify</span>
+            </button>
+
+            <!-- Template Switcher -->
+            <div class="flex items-center surface-pill px-2.5 py-1.5 rounded-full max-w-[185px] sm:max-w-none">
+              <select id="theme-selector" onchange="setTheme(this.value)" class="w-full bg-transparent text-[11px] font-bold accent-text focus:outline-none cursor-pointer truncate">
+                <option value="aurora-prism" selected class="bg-slate-950 text-emerald-300">Green • Purple • Cyan • Pink</option>
+                <option value="rainbow-argb" class="bg-slate-950 text-pink-400">Rainbow ARGB Spectrum</option>
+                <option value="emerald-cyan" class="bg-emerald-50 text-emerald-900">Emerald Green & Cyan</option>
+                <option value="sangam" class="bg-blue-50 text-blue-900">Sangam Royal Blue & Cyan</option>
+                <option value="astroansh" class="bg-amber-50 text-orange-900">Parchment Gold (AstroAnsh)</option>
+                <option value="kashi" class="bg-rose-50 text-rose-900">Kashi Crimson Cream</option>
+                <option value="swarna" class="bg-stone-900 text-amber-400">Obsidian Swarna Night</option>
+                <option value="neelam" class="bg-slate-900 text-sky-400">Vedic Neelam Night</option>
+              </select>
+            </div>
+
+            <!-- Moving Planets Speed -->
+            <div class="hidden xl:flex items-center gap-1.5 surface-pill px-2.5 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full accent-gradient-bg animate-ping"></span>
+              <select id="orbit-speed-select" onchange="setOrbitSpeed(this.value)" class="bg-transparent text-[11px] font-semibold focus:outline-none cursor-pointer">
+                <option value="1" class="bg-stone-900 text-amber-200">Planets: Orbiting</option>
+                <option value="0.35" class="bg-stone-900 text-amber-200">Planets: Gentle</option>
+                <option value="2.5" class="bg-stone-900 text-amber-200">Planets: Fast</option>
+                <option value="0" class="bg-stone-900 text-slate-300">Planets: Paused</option>
+              </select>
+            </div>
+
+            <!-- Bilingual Pill (EN | हिं) -->
+            <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-full surface-pill text-[11px] font-bold flex items-center gap-1 hover:border-amber-600 transition">
+              <span class="accent-text">EN</span>
+              <span class="opacity-40">|</span>
+              <span id="lang-label">हिं</span>
+            </button>
+
+            <!-- All Indian Languages & Chart Translation Engine Selector -->
+            <div class="flex items-center surface-pill px-2.5 py-1.5 rounded-full max-w-[195px] sm:max-w-none">
+              <span class="text-[10px] font-mono font-bold accent-text mr-1">🌐</span>
+              <select id="indian-lang-select" onchange="setIndianLanguage(this.value)" title="Translate All Charts & Grahas to Indian Languages" class="w-full bg-transparent text-[11px] font-bold focus:outline-none cursor-pointer truncate">
+                <option value="en">English (Default)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="mr">मराठी (Marathi)</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="ml">മലയാളം (Malayalam)</option>
+                <option value="gu">ગુજરાતી (Gujarati)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                <option value="as">অসমীয়া (Assamese)</option>
+                <option value="sa">संस्कृतम् (Sanskrit)</option>
+                <option value="mai">मैथिली (Maithili)</option>
+                <option value="kok">कोंकणी (Konkani)</option>
+              </select>
+            </div>
+
+            <!-- 16:9 Aspect Ratio Toggle -->
+            <button id="aspect-toggle-btn" onclick="toggleAspect16x9()" class="hidden md:flex px-2.5 py-1.5 rounded-full surface-pill text-[11px] font-bold items-center gap-1 hover:border-amber-600 transition" title="Toggle Widescreen Stage Width">
+              <span class="accent-text">16:9</span>
+              <span id="aspect-label" class="opacity-80">FIT</span>
+            </button>
+
+            <!-- Kundali-Only & Full-Report Print Buttons -->
+            <button type="button" onclick="downloadKundaliReport()" class="px-3.5 py-1.5 rounded-full accent-gradient-bg text-white font-bold text-[11px] flex items-center gap-1.5 shadow-md hover:brightness-110 transition" title="Download Complete Kundali with All D1-D60 Charts & Details">
+              <span>⬇ Kundali PDF / Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Second Row: Full-Width Module Navigation Pills (Always Visible & Clickable) -->
+        <nav aria-label="Main Modules" class="w-full flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-black/10 text-[11px] font-semibold">
+          <button onclick="switchModule('kundali')" data-top-nav="kundali" class="px-2.5 py-1 rounded-full surface-pill accent-soft-bg accent-text font-bold transition">01 Kundali & Vargas</button>
+          <button onclick="switchModule('dasha')" data-top-nav="dasha" class="px-2.5 py-1 rounded-full surface-pill hover:border-amber-600 transition">02 Vimshottari Dasha</button>
+          <button onclick="switchModule('strength')" data-top-nav="strength" class="px-2.5 py-1 rounded-full surface-pill hover:border-amber-600 transition">03 Shadbala & SAV</button>
+          <button onclick="switchModule('yogas')" data-top-nav="yogas" class="px-2.5 py-1 rounded-full surface-pill hover:border-amber-600 transition">04 Yogas & Remedies</button>
+          <button onclick="switchModule('milan')" data-top-nav="milan" class="px-2.5 py-1 rounded-full surface-pill hover:border-amber-600 transition">05 Kundali Milan</button>
+          <button onclick="switchModule('hora')" data-top-nav="hora" class="px-2.5 py-1 rounded-full surface-pill hover:border-amber-600 transition">06 Live Hora & Transit</button>
+          <button onclick="switchModule('tarot')" data-top-nav="tarot" class="px-2.5 py-1 rounded-full surface-pill hover:border-amber-600 transition font-bold">07 ✦ Vedic Tarot Oracle</button>
+          <button onclick="switchModule('celebrities')" data-top-nav="celebrities" class="px-2.5 py-1 rounded-full surface-pill hover:border-amber-600 transition font-bold">08 Celebrity Charts</button>
+          <button onclick="switchModule('about')" data-top-nav="about" class="px-2.5 py-1 rounded-full surface-pill hover:border-amber-600 transition font-bold">09 About Me</button>
+          <button onclick="switchModule('numerology')" data-top-nav="numerology" class="px-2.5 py-1 rounded-full surface-pill hover:border-amber-600 transition font-bold">10 Vedic Numerology</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- AstroAnsh-Style Editorial Hero Header & Live Status Strip -->
+    <section id="hero-banner" class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 pt-5 pb-2">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-soft-bg accent-text text-[11px] font-mono font-bold mb-2">
+            <span>✦ DRIK SIDDHANTA EPHEMERIS • PARASHARI JYOTISH</span>
+          </div>
+          <h2 class="font-serif text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-tight">
+            Decode Your Janma Kundali, <span class="accent-text italic">Predict Accurately</span> & Track Live Planetary Hora.
+          </h2>
+          <p class="text-xs sm:text-sm muted-text mt-1.5 leading-relaxed">
+            Built on Brihat Parashara Hora Shastra & Drik Siddhanta astronomy — step-by-step from D1–D60 Shodashavarga charts to 3-level Vimshottari Dasha, 337-bindu Ashtakavarga, and sunrise-to-sunset Hora Muhurta.
+          </p>
+        </div>
+
+        <!-- 4 Key Metric Cards (AstroAnsh Curriculum Stat Grid Style) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full xl:w-auto shrink-0">
+          <div class="surface-pill rounded-2xl p-3 text-center">
+            <div class="font-serif text-lg sm:text-xl font-extrabold accent-text">16</div>
+            <div class="text-[10px] font-semibold muted-text">Shodashavargas</div>
+          </div>
+          <div class="surface-pill rounded-2xl p-3 text-center">
+            <div class="font-serif text-lg sm:text-xl font-extrabold accent-text">337</div>
+            <div class="text-[10px] font-semibold muted-text">SAV Bindus</div>
+          </div>
+          <div class="surface-pill rounded-2xl p-3 text-center">
+            <div class="font-serif text-lg sm:text-xl font-extrabold accent-text">24</div>
+            <div class="text-[10px] font-semibold muted-text">Live Horas</div>
+          </div>
+          <div class="surface-pill rounded-2xl p-3 text-center">
+            <div class="font-serif text-lg sm:text-xl font-extrabold accent-text">36</div>
+            <div class="text-[10px] font-semibold muted-text">Ashta Koota</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AstroAnsh Signature Scrolling Marquee Ticker -->
+      <div id="marquee-strip" class="mt-3 w-full max-w-full overflow-hidden rounded-full surface-pill py-1.5 px-4">
+        <div class="flex whitespace-nowrap animate-marquee text-xs font-semibold muted-text gap-6">
+          <span>✦ Drik Siddhanta Astronomical Precision</span>
+          <span class="accent-text">✦ North, South & East Indian Chart Layouts</span>
+          <span>✦ Complete D1 to D60 Shashtiamsa Deities</span>
+          <span class="accent-text">✦ Mahadasha → Antardasha → Pratyantardasha</span>
+          <span>✦ Sunrise-to-Sunset Planetary Hora & Choghadiya</span>
+          <span class="accent-text">✦ Shadbala & 337-Bindu Ashtakavarga Matrix</span>
+          <span>✦ Drik Siddhanta Astronomical Precision</span>
+          <span class="accent-text">✦ North, South & East Indian Chart Layouts</span>
+          <span>✦ Complete D1 to D60 Shashtiamsa Deities</span>
+          <span class="accent-text">✦ Mahadasha → Antardasha → Pratyantardasha</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <div class="max-w-[1600px] w-full mx-auto flex-1 flex flex-col lg:flex-row gap-5 px-3 sm:px-6 py-4">
+
+      <!-- Left Structured 01–06 Workflow Navigation & Profile Sidebar -->
+      <aside id="sidebar-nav" class="w-full lg:w-64 xl:w-72 shrink-0 flex flex-col gap-4 min-w-0">
+        <nav class="glass-panel rounded-3xl p-2.5 flex lg:flex-col gap-1.5 overflow-x-auto">
+          <button onclick="switchModule('kundali')" data-nav="kundali" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap accent-soft-bg border border-amber-600/30">
+            <span class="w-8 h-8 rounded-xl accent-gradient-bg text-white flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">01</span>
+            <div>
+              <div>Janma Kundali & Vargas</div>
+              <div class="text-[11px] muted-text font-medium">D1–D60, Chalit & Panchadha</div>
+            </div>
+          </button>
+
+          <button onclick="switchModule('dasha')" data-nav="dasha" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap opacity-80 hover:opacity-100">
+            <span class="w-8 h-8 rounded-xl surface-pill accent-text flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">02</span>
+            <div>
+              <div>Vimshottari & Yogini</div>
+              <div class="text-[11px] muted-text font-medium">Maha → Antar → Pratyantar</div>
+            </div>
+          </button>
+
+          <button onclick="switchModule('strength')" data-nav="strength" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap opacity-80 hover:opacity-100">
+            <span class="w-8 h-8 rounded-xl surface-pill accent-text flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">03</span>
+            <div>
+              <div>Shadbala & Ashtakavarga</div>
+              <div class="text-[11px] muted-text font-medium">6-Fold Bala & 337 SAV Matrix</div>
+            </div>
+          </button>
+
+          <button onclick="switchModule('yogas')" data-nav="yogas" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap opacity-80 hover:opacity-100">
+            <span class="w-8 h-8 rounded-xl surface-pill accent-text flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">04</span>
+            <div>
+              <div>Yogas, Doshas & Upayas</div>
+              <div class="text-[11px] muted-text font-medium">Raja Yogas, Gems & 432Hz Nada</div>
+            </div>
+          </button>
+
+          <button onclick="switchModule('milan')" data-nav="milan" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap opacity-80 hover:opacity-100">
+            <span class="w-8 h-8 rounded-xl surface-pill accent-text flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">05</span>
+            <div>
+              <div>Kundali Milan (36 Guna)</div>
+              <div class="text-[11px] muted-text font-medium">Ashta Koota & Mangal Match</div>
+            </div>
+          </button>
+
+          <button onclick="switchModule('hora')" data-nav="hora" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap opacity-80 hover:opacity-100">
+            <span class="w-8 h-8 rounded-xl surface-pill accent-text flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">06</span>
+            <div>
+              <div>Live Hora & Gochara</div>
+              <div class="text-[11px] muted-text font-medium">Hora Clock, Choghadiya & Transit</div>
+            </div>
+          </button>
+
+          <button onclick="switchModule('tarot')" data-nav="tarot" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap opacity-80 hover:opacity-100">
+            <span class="w-8 h-8 rounded-xl surface-pill accent-text flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">07</span>
+            <div>
+              <div>Vedic Tarot Oracle</div>
+              <div class="text-[11px] muted-text font-medium">22 Major Arcana & Graha Spread</div>
+            </div>
+          </button>
+
+          <button onclick="switchModule('celebrities')" data-nav="celebrities" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap opacity-80 hover:opacity-100">
+            <span class="w-8 h-8 rounded-xl surface-pill accent-text flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">08</span>
+            <div><div>Celebrity Birth Charts</div><div class="text-[11px] muted-text font-medium">India & International • Search & Cast</div></div>
+          </button>
+
+          <button onclick="switchModule('about')" data-nav="about" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap opacity-80 hover:opacity-100">
+            <span class="w-8 h-8 rounded-xl surface-pill accent-text flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">09</span>
+            <div>
+              <div>About Me</div>
+              <div class="text-[11px] muted-text font-medium">Acharya Story & Methodology</div>
+            </div>
+          </button>
+
+          <button onclick="switchModule('numerology')" data-nav="numerology" class="nav-tab flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition-all whitespace-nowrap opacity-80 hover:opacity-100">
+            <span class="w-8 h-8 rounded-xl surface-pill accent-text flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">10</span>
+            <div>
+              <div>Vedic Numerology</div>
+              <div class="text-[11px] muted-text font-medium">Mulank, Bhagyank &amp; 3×3 Grid</div>
+            </div>
+          </button>
+        </nav>
+
+        <!-- Active Jataka Summary Card -->
+        <div class="glass-panel rounded-3xl p-4 hidden lg:block">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-widest muted-text font-bold">Active Jataka Chart</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full accent-soft-bg accent-text">Drik Verified</span>
+          </div>
+          <h3 id="sidebar-native-name" class="font-serif font-bold text-lg accent-text truncate mt-1">Arjun Kulkarni</h3>
+          <p id="sidebar-native-meta" class="text-xs muted-text mt-0.5 leading-relaxed">1991-11-25 • 10:30:00<br/>Belagavi, Karnataka, India</p>
+          <div class="mt-3 pt-3 border-t border-black/10 grid grid-cols-2 gap-2 text-xs">
+            <div class="surface-pill p-2.5 rounded-xl">
+              <div class="text-[10px] muted-text">Lagna (Asc)</div>
+              <div id="sidebar-lagna" class="font-serif font-bold accent-text">Capricorn</div>
+            </div>
+            <div class="surface-pill p-2.5 rounded-xl">
+              <div class="text-[10px] muted-text">Janma Rashi</div>
+              <div id="sidebar-rashi" class="font-serif font-bold">Cancer</div>
+            </div>
+            <div class="surface-pill p-2.5 rounded-xl">
+              <div class="text-[10px] muted-text">Nakshatra</div>
+              <div id="sidebar-nakshatra" class="font-serif font-bold accent-text truncate">Pushya (P2)</div>
+            </div>
+            <div class="surface-pill p-2.5 rounded-xl">
+              <div class="text-[10px] muted-text">Mulank / Bhagyank</div>
+              <div id="sidebar-numerology" class="font-mono font-bold">7 / 1</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Kundali Profiles Manager -->
+        <div class="glass-panel rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-[11px] uppercase tracking-wider muted-text font-bold">Saved Charts</span>
+            <button onclick="saveCurrentProfile()" class="text-[11px] px-3 py-1 rounded-full accent-gradient-bg text-white font-bold hover:brightness-110">
+              + Save Chart
+            </button>
+          </div>
+          <div id="saved-profiles-list" class="flex flex-col gap-1.5 max-h-44 overflow-y-auto pr-1 text-xs"></div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Area -->
+      <main class="flex-1 min-w-0 flex flex-col gap-6">
+
+        <!-- ================================================================== -->
+        <!-- MODULE 1: JANMA KUNDALI, SHODASHAVARGA (D1-D60) & GRAHA SPASHTA    -->
+        <!-- ================================================================== -->
+        <section id="module-kundali" class="module-section flex flex-col gap-6">
+
+          <!-- Print-Only Clean Jataka Report Header (Replaces Input Form on Print) -->
+          <div id="print-report-header" class="hidden print:block border border-amber-700/40 rounded-2xl p-4 mb-2 bg-white text-gray-900">
+            <div class="flex items-center justify-between border-b border-gray-300 pb-2 mb-2">
+              <div>
+                <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800">Drik Siddhanta • Parashari &amp; KP Janma Kundali Report</div>
+                <h1 id="print-hdr-name" class="font-serif text-2xl font-extrabold text-gray-900">Arjun Kulkarni</h1>
+              </div>
+              <div class="text-right font-mono text-[11px] text-gray-700">
+                <div id="print-hdr-dob">DOB: 1991-11-25 • TOB: 10:30:00 (UTC+5.5)</div>
+                <div id="print-hdr-place">Place: Belagavi, Karnataka, India</div>
+              </div>
+            </div>
+            <div id="print-hdr-summary" class="grid grid-cols-4 gap-2 text-xs font-mono"></div>
+          </div>
+
+          <!-- Birth Details Input Card (Hidden on Print) -->
+          <div id="birth-details-input-card" class="glass-panel rounded-3xl p-5 sm:p-6 no-print">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-black/10">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Step 01 • Birth Coordinates</span>
+                <h2 class="font-serif text-xl font-bold">Janma Kundali & Shodashavarga Calculator</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="setNowBirthDetails()" class="text-xs px-3.5 py-1.5 rounded-full surface-pill font-bold accent-text hover:border-amber-600 transition">
+                Cast Prashna Chart (Now)
+              </button>
+                <button type="button" onclick="downloadKundaliReport()" class="text-xs px-3.5 py-1.5 rounded-full accent-gradient-bg text-white font-bold shadow-sm hover:brightness-110 transition">⬇ Download Kundali</button>
+              </div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); calculateKundali();" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div>
+                <label class="block text-[11px] font-semibold muted-text mb-1">Full Name (Jataka)</label>
+                <input type="text" id="input-name" value="Arjun Kulkarni" required class="w-full px-3.5 py-2 rounded-xl themed-input text-sm font-medium" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold muted-text mb-1">Date of Birth</label>
+                <input type="date" id="input-dob" value="1991-11-25" required class="w-full px-3.5 py-2 rounded-xl themed-input text-sm font-mono" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold muted-text mb-1">Time of Birth (24h HH:MM:SS)</label>
+                <input type="time" id="input-tob" value="10:30:00" step="1" required class="w-full px-3.5 py-2 rounded-xl themed-input text-sm font-mono" />
+              </div>
+
+              <!-- Searchable City Autocomplete -->
+              <div class="relative">
+                <label class="block text-[11px] font-semibold muted-text mb-1">Birth Place (60+ Cities)</label>
+                <input type="text" id="city-search-input" value="Belagavi, Karnataka, India" autocomplete="off"
+                  oninput="filterCities(this.value)" onfocus="filterCities(this.value)"
+                  class="w-full px-3.5 py-2 rounded-xl themed-input text-sm font-medium" placeholder="Search city..." />
+                <div id="city-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 max-h-56 overflow-y-auto rounded-2xl glass-panel border border-amber-600/30 z-40 shadow-2xl text-xs"></div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold muted-text mb-1">Latitude (+°N / -°S)</label>
+                <input type="number" step="0.0001" id="input-lat" value="15.8497" required class="w-full px-3.5 py-2 rounded-xl themed-input text-sm font-mono" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold muted-text mb-1">Longitude (+°E / -°W)</label>
+                <input type="number" step="0.0001" id="input-lon" value="74.4977" required class="w-full px-3.5 py-2 rounded-xl themed-input text-sm font-mono" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-semibold muted-text mb-1">UTC Offset</label>
+                  <input type="number" step="0.25" id="input-tz" value="5.5" required class="w-full px-2.5 py-2 rounded-xl themed-input text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold muted-text mb-1">Ayanamsa</label>
+                  <select id="input-ayanamsa" class="w-full px-2 py-2 rounded-xl themed-input text-xs font-semibold">
+                    <option value="lahiri">Lahiri (Chitra)</option>
+                    <option value="raman">B.V. Raman</option>
+                    <option value="kp">KP System</option>
+                    <option value="yukteshwar">Yukteshwar</option>
+                    <option value="fagan">Fagan-Bradley</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex items-end gap-2">
+                <select id="input-node-type" title="Lunar Node Calculation" class="px-2.5 py-2.5 rounded-xl themed-input text-xs font-semibold">
+                  <option value="mean">Mean Node</option>
+                  <option value="true">True Node</option>
+                </select>
+                <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl accent-gradient-bg text-white font-bold text-sm shadow-md hover:brightness-110 transition">
+                  Cast Kundali
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Dual Glassmorphic Shodashavarga Charts -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-black/10 no-print">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold muted-text">Chart Style:</span>
+                <div class="flex surface-pill p-1 rounded-full text-xs">
+                  <button onclick="setChartStyle('north')" data-style-btn="north" class="style-btn px-3 py-1 rounded-full font-bold accent-gradient-bg text-white">North (Diamond)</button>
+                  <button onclick="setChartStyle('south')" data-style-btn="south" class="style-btn px-3 py-1 rounded-full font-bold opacity-75 hover:opacity-100">South (Square)</button>
+                  <button onclick="setChartStyle('east')" data-style-btn="east" class="style-btn px-3 py-1 rounded-full font-bold opacity-75 hover:opacity-100">East (Bengali)</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <label class="font-bold muted-text">Left:</label>
+                <select id="varga-left-select" onchange="renderCharts()" class="px-3 py-1.5 rounded-full themed-input font-bold accent-text">
+                  <option value="D1">D1 — Rashi (Lagna Kundali)</option>
+                  <option value="CHALIT">Bhava Chalit (Sripati Cusps)</option>
+                  <option value="CHANDRA">Chandra Kundali (Moon Lagna)</option>
+                  <option value="SURYA">Surya Kundali (Sun Lagna)</option>
+                  <option value="D2">D2 — Hora (Wealth)</option>
+                  <option value="D3">D3 — Drekkana (Siblings)</option>
+                  <option value="D4">D4 — Chaturthamsa (Home)</option>
+                  <option value="D7">D7 — Saptamsa (Progeny)</option>
+                  <option value="D9">D9 — Navamsa (Spouse/Dharma)</option>
+                  <option value="D10">D10 — Dasamsa (Career)</option>
+                  <option value="D12">D12 — Dwadasamsa (Parents)</option>
+                  <option value="D16">D16 — Shodasamsa (Vehicles)</option>
+                  <option value="D20">D20 — Vimsamsa (Spiritual)</option>
+                  <option value="D24">D24 — Chaturvimsamsa (Vidya)</option>
+                  <option value="D27">D27 — Saptavimsamsa (Strength)</option>
+                  <option value="D30">D30 — Trimsamsa (Arishta)</option>
+                  <option value="D40">D40 — Khavedamsa</option>
+                  <option value="D45">D45 — Akshavedamsa</option>
+                  <option value="D60">D60 — Shashtiamsa (Karma)</option>
+                </select>
+
+                <label class="font-bold muted-text ml-1">Right:</label>
+                <select id="varga-right-select" onchange="renderCharts()" class="px-3 py-1.5 rounded-full themed-input font-bold accent-text">
+                  <option value="D9" selected>D9 — Navamsa (Spouse/Dharma)</option>
+                  <option value="D1">D1 — Rashi (Lagna Kundali)</option>
+                  <option value="CHALIT">Bhava Chalit (Sripati Cusps)</option>
+                  <option value="D10">D10 — Dasamsa (Career)</option>
+                  <option value="D2">D2 — Hora (Wealth)</option>
+                  <option value="D3">D3 — Drekkana (Siblings)</option>
+                  <option value="D4">D4 — Chaturthamsa (Home)</option>
+                  <option value="D7">D7 — Saptamsa (Progeny)</option>
+                  <option value="D12">D12 — Dwadasamsa (Parents)</option>
+                  <option value="D16">D16 — Shodasamsa (Vehicles)</option>
+                  <option value="D20">D20 — Vimsamsa (Spiritual)</option>
+                  <option value="D24">D24 — Chaturvimsamsa (Vidya)</option>
+                  <option value="D27">D27 — Saptavimsamsa (Strength)</option>
+                  <option value="D30">D30 — Trimsamsa (Arishta)</option>
+                  <option value="D40">D40 — Khavedamsa</option>
+                  <option value="D45">D45 — Akshavedamsa</option>
+                  <option value="D60">D60 — Shashtiamsa (Karma)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Dual Glassmorphic SVG Charts with Mouse-Tracking Specular Glare & 3D Tilt -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              <div onmousemove="handleGlassTilt(event, this)" onmouseleave="resetGlassTilt(this)"
+                class="glass-chart-box rounded-3xl p-4 sm:p-5 flex flex-col items-center">
+                <div class="w-full flex items-center justify-between mb-2 relative z-10">
+                  <h3 id="left-chart-title" class="font-serif font-bold text-base accent-text">D1 — Rashi (Lagna Kundali)</h3>
+                  <span id="left-chart-sub" class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full surface-pill">Lagna: Capricorn</span>
+                </div>
+                <svg id="chart-svg-left" viewBox="0 0 440 440" class="w-full max-w-[405px] h-auto select-none relative z-10"></svg>
+              </div>
+
+              <div onmousemove="handleGlassTilt(event, this)" onmouseleave="resetGlassTilt(this)"
+                class="glass-chart-box rounded-3xl p-4 sm:p-5 flex flex-col items-center">
+                <div class="w-full flex items-center justify-between mb-2 relative z-10">
+                  <h3 id="right-chart-title" class="font-serif font-bold text-base accent-text">D9 — Navamsa (Spouse/Dharma)</h3>
+                  <span id="right-chart-sub" class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full surface-pill">Navamsa Lagna: Pisces</span>
+                </div>
+                <svg id="chart-svg-right" viewBox="0 0 440 440" class="w-full max-w-[405px] h-auto select-none relative z-10"></svg>
+              </div>
+            </div>
+
+            <!-- Interactive Bhava Inspector Bar -->
+            <div id="house-inspector-strip" class="mt-4 p-4 sm:p-5 rounded-2xl surface-pill text-xs transition-all no-print">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="muted-text font-medium">👆 Click any of the <strong>12 Houses (Bhavas)</strong> in either Kundali chart above to inspect full Bhava details, Bhava Lord placement, aspecting planets, and <strong>Good / Bad planetary results</strong>.</span>
+                <span id="astronomical-meta-pill" class="font-mono accent-text font-bold">Ayanamsa: 23°44'49" • LST: 14h 18m</span>
+              </div>
+              <div id="house-inspector-details" class="hidden mt-4 pt-4 border-t border-black/10"></div>
+            </div>
+          </div>
+
+          <!-- Graha Spashta, Shashtiamsa (D60) Deity, Avastha & Dignity Table -->
+          <div id="planetary-longitudes-card" class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <button type="button"
+                  onmouseenter="showPlanetaryHoverPopup(event, 'Click here to get details')"
+                  onmousemove="movePlanetaryHoverPopup(event)"
+                  onmouseleave="hidePlanetaryHoverPopup()"
+                  onclick="hidePlanetaryHoverPopup(); openPlanetaryLongitudesPopup();"
+                  class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest accent-text hover:underline cursor-pointer">
+                  <span>Planetary Longitudes</span>
+                  <span>↗ Full Details</span>
+                </button>
+                <h3
+                  onmouseenter="showPlanetaryHoverPopup(event, 'Click here to get details')"
+                  onmousemove="movePlanetaryHoverPopup(event)"
+                  onmouseleave="hidePlanetaryHoverPopup()"
+                  onclick="hidePlanetaryHoverPopup(); openPlanetaryLongitudesPopup();"
+                  class="font-serif text-xl font-bold cursor-pointer hover:opacity-85 transition">Graha Spashta, Shashtiamsa (D60) & Avastha Table</h3>
+                <p class="text-[11px] muted-text mt-0.5">Click any Graha row below to open its full popup report, or click <strong>Planetary Longitudes</strong> for all longitudes.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">↑ Exalted</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300">↓ Debilitated</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">(R) Vakri</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300">(C) Combust</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300">(V) Vargottama</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-black/10 text-[10px] uppercase tracking-wider muted-text">
+                    <th class="py-2.5 px-2">Graha</th>
+                    <th class="py-2.5 px-2">D1 Rashi</th>
+                    <th class="py-2.5 px-2">Sidereal Deg</th>
+                    <th class="py-2.5 px-2">Nakshatra (Pada)</th>
+                    <th class="py-2.5 px-2">Bhava</th>
+                    <th class="py-2.5 px-2">D9 Sign</th>
+                    <th class="py-2.5 px-2">D60 Shashtiamsa</th>
+                    <th class="py-2.5 px-2">Baladi Avastha</th>
+                    <th class="py-2.5 px-2">Dignity</th>
+                  </tr>
+                </thead>
+                <tbody id="graha-table-body" class="divide-y divide-black/5"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panchadha Maitri (5-Fold Planetary Friendship Matrix) -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <h3 class="font-serif text-lg font-bold mb-1">Panchadha Maitri (5-Fold Compound Planetary Friendship)</h3>
+            <p class="text-xs muted-text mb-3">Combines Naisargika (Natural) + Tatkalika (Chart-based) relationships into Adhi Mitra, Mitra, Sama, Shatru & Adhi Shatru.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-center text-xs font-mono">
+                <thead>
+                  <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                    <th class="py-2 px-2 text-left">Planet \ To</th>
+                    <th class="py-2 px-2">Sun</th><th class="py-2 px-2">Moon</th><th class="py-2 px-2">Mars</th>
+                    <th class="py-2 px-2">Merc</th><th class="py-2 px-2">Jup</th><th class="py-2 px-2">Ven</th><th class="py-2 px-2">Sat</th>
+                  </tr>
+                </thead>
+                <tbody id="panchadha-tbody" class="divide-y divide-black/5"></tbody>
+              </table>
+            </div>
+          </div>
+        
+          <!-- ALL 16 SHODASHAVARGA CHARTS (D1 TO D60) COMPLETE GALLERY & MASTER TABLE -->
+          <div id="all-shodashavarga-panel" class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-black/10">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Complete Parashari Shodashavarga • D1 to D60</span>
+                <h3 class="font-serif text-xl font-bold">All 16 Divisional Charts (D1 – D60) & Master Varga Matrix</h3>
+                <p class="text-xs muted-text mt-0.5">Full Shodashavarga suite (D1 Rashi through D60 Shashtiamsa) rendered simultaneously in your active chart style (North / South / East) plus the complete planetary Varga sign table and Varga-Bheda / Vimsopaka strength.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <button type="button" onclick="renderAllShodashavargas()" class="px-3.5 py-1.5 rounded-full accent-gradient-bg text-white font-bold shadow-sm hover:brightness-110 transition no-print">
+                  ↻ Refresh D1–D60 Charts
+                </button>
+              </div>
+            </div>
+
+            <!-- Master Shodashavarga Planetary Sign Table (D1 to D60 across Asc + 9 Grahas) -->
+            <div class="p-4 rounded-2xl surface-pill">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <h4 class="font-serif font-bold text-base accent-text">Master Shodashavarga Table (D1 to D60 Planetary Rashi Positions)</h4>
+                <span class="text-[11px] font-mono muted-text">Highlighted cells = Vargottama (Same Rashi as D1)</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-center text-xs font-mono">
+                  <thead>
+                    <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                      <th class="py-2 px-2 text-left">Divisional Chart</th>
+                      <th class="py-2 px-2 text-left">Domain (Signification)</th>
+                      <th class="py-2 px-1.5">Asc</th>
+                      <th class="py-2 px-1.5">Sun</th>
+                      <th class="py-2 px-1.5">Moon</th>
+                      <th class="py-2 px-1.5">Mars</th>
+                      <th class="py-2 px-1.5">Merc</th>
+                      <th class="py-2 px-1.5">Jup</th>
+                      <th class="py-2 px-1.5">Ven</th>
+                      <th class="py-2 px-1.5">Sat</th>
+                      <th class="py-2 px-1.5">Rahu</th>
+                      <th class="py-2 px-1.5">Ketu</th>
+                    </tr>
+                  </thead>
+                  <tbody id="shodashavarga-master-tbody" class="divide-y divide-black/5"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- All 16 Shodashavarga Visual SVG Charts Grid (D1 to D60) -->
+            <div id="all-vargas-svg-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+          </div>
+
+          <!-- Complete PDF Kundali Report Sections (Avakahada, Ghatak, Tara Chakra, Chalit, Karaka/Rashmi, KP & Favourable Points) -->
+          <div id="pdf-kundali-report-card" class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/10">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Complete Kundali Report • Parashari & KP Sections</span>
+                <h3 class="font-serif text-xl font-bold">Avakahada, Ghatak, Tara Chakra, Bhava Chalit & KP Significators</h3>
+                <p class="text-xs muted-text mt-0.5">Dynamically generated for the active native chart matching structured Kundali report tables & favorable points.</p>
+              </div>
+              <button type="button" onclick="downloadKundaliReport()" class="px-3.5 py-1.5 rounded-full accent-gradient-bg text-white text-xs font-bold shadow-sm hover:brightness-110 transition no-print">
+                ⬇ Download All D1–D60
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Avakahada Chakra -->
+              <div class="p-4 rounded-2xl surface-pill">
+                <h4 class="font-serif font-bold text-base accent-text mb-2">Avakahada Chakra</h4>
+                <div id="pdf-avakahada-grid" class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs"></div>
+              </div>
+
+              <!-- Ghatak Chakra & Favourable Points -->
+              <div class="p-4 rounded-2xl surface-pill flex flex-col gap-3">
+                <div>
+                  <h4 class="font-serif font-bold text-base accent-text mb-2">Ghatak Chakra</h4>
+                  <div id="pdf-ghatak-grid" class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs"></div>
+                </div>
+                <div class="pt-2 border-t border-black/10">
+                  <h4 class="font-serif font-bold text-sm accent-text mb-1.5">Favourable Points</h4>
+                  <div id="pdf-favourable-grid" class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tara Chakra (9-Fold Nakshatra Matrix) -->
+            <div class="p-4 rounded-2xl surface-pill">
+              <h4 class="font-serif font-bold text-base accent-text mb-2">Tara Chakra (9-Tara Nakshatra Matrix)</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs font-mono">
+                  <thead>
+                    <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                      <th class="py-1.5 px-2">Janma</th>
+                      <th class="py-1.5 px-2">Sampat</th>
+                      <th class="py-1.5 px-2">Vipat</th>
+                      <th class="py-1.5 px-2">Kshem</th>
+                      <th class="py-1.5 px-2">Pratyari</th>
+                      <th class="py-1.5 px-2">Saadhak</th>
+                      <th class="py-1.5 px-2">Vadha</th>
+                      <th class="py-1.5 px-2">Mitra</th>
+                      <th class="py-1.5 px-2">Atimitra</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdf-tara-tbody" class="divide-y divide-black/5"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Nirayana Bhava Chalit Cusps Table -->
+            <div class="p-4 rounded-2xl surface-pill">
+              <h4 class="font-serif font-bold text-base accent-text mb-2">Nirayana Bhava Chalit (Cusps & Midpoints)</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs font-mono">
+                  <thead>
+                    <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                      <th class="py-1.5 px-2">Bhava</th>
+                      <th class="py-1.5 px-2">Bhava Start</th>
+                      <th class="py-1.5 px-2">Bhava Middle</th>
+                      <th class="py-1.5 px-2">Cusp Rasi</th>
+                      <th class="py-1.5 px-2">Degree</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdf-chalit-tbody" class="divide-y divide-black/5"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Karaka, Avastha & Rashmi Table -->
+            <div class="p-4 rounded-2xl surface-pill">
+              <h4 class="font-serif font-bold text-base accent-text mb-2">Karaka, Avastha & Rashmi</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead>
+                    <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                      <th class="py-1.5 px-2">Planet</th>
+                      <th class="py-1.5 px-2">Char Karaka</th>
+                      <th class="py-1.5 px-2">Baladi Avastha</th>
+                      <th class="py-1.5 px-2">Deeptadi</th>
+                      <th class="py-1.5 px-2">Rashmi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdf-karaka-tbody" class="divide-y divide-black/5 font-mono text-[11px]"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- KP System Significators & Ruling Planets -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl surface-pill">
+                <h4 class="font-serif font-bold text-base accent-text mb-2">KP Significators of Houses (1–12)</h4>
+                <div id="pdf-kp-houses" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] font-mono"></div>
+              </div>
+              <div class="p-4 rounded-2xl surface-pill">
+                <h4 class="font-serif font-bold text-base accent-text mb-2">KP Ruling Planets & Summary</h4>
+                <div id="pdf-kp-ruling" class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- MODULE 2: VIMSHOTTARI (3-LEVEL) & YOGINI DASHA                     -->
+        <!-- ================================================================== -->
+        <style>
+          #module-dasha .graha-dasha-card {
+            position: relative;
+            background: var(--graha-bg, var(--surface-pill));
+            border: 1.5px solid var(--graha-color, var(--accent-primary));
+            box-shadow:
+              0 10px 26px -10px rgba(0, 0, 0, 0.35),
+              0 0 18px -4px var(--graha-glow, var(--accent-glow)),
+              inset 0 0 12px var(--graha-soft, var(--accent-soft));
+            transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+          }
+          #module-dasha .graha-dasha-card:hover {
+            transform: translateY(-3px);
+            box-shadow:
+              0 14px 32px -10px rgba(0, 0, 0, 0.45),
+              0 0 24px 0px var(--graha-glow, var(--accent-glow)),
+              inset 0 0 16px var(--graha-soft, var(--accent-soft));
+          }
+          #module-dasha .graha-dasha-card.is-selected-dasha {
+            border-width: 2.2px;
+            box-shadow:
+              0 16px 36px -8px rgba(0, 0, 0, 0.5),
+              0 0 28px 2px var(--graha-glow, var(--accent-glow)),
+              inset 0 0 18px var(--graha-soft, var(--accent-soft));
+          }
+          #module-dasha .graha-symbol-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 9999px;
+            color: var(--graha-color, var(--accent-primary));
+            background: var(--graha-soft, var(--accent-soft));
+            border: 1px solid var(--graha-color, var(--accent-primary));
+            box-shadow: 0 0 12px var(--graha-glow, var(--accent-glow));
+            font-size: 0.95rem;
+            font-weight: 800;
+          }
+        </style>
+        <section id="module-dasha" class="module-section hidden flex-col gap-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-black/10">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Step 02 • Timing of Events</span>
+                <h2 class="font-serif text-xl font-bold">Dasha Phala Engine (Vimshottari & Yogini)</h2>
+                <p class="text-xs muted-text">Exact birth Dasha balance from Moon Nakshatra • 3-Level Drilldown: Mahadasha → Antardasha → Pratyantardasha</p>
+              </div>
+              <div class="flex surface-pill p-1 rounded-full text-xs">
+                <button onclick="setDashaSystem('vimshottari')" id="btn-dasha-vim" class="px-3.5 py-1 rounded-full font-bold accent-gradient-bg text-white">Vimshottari (120 Yr)</button>
+                <button onclick="setDashaSystem('yogini')" id="btn-dasha-yog" class="px-3.5 py-1 rounded-full font-bold opacity-75 hover:opacity-100">Yogini Dasha (36 Yr)</button>
+              </div>
+            </div>
+
+            <div id="vimshottari-container">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs uppercase tracking-wider font-bold muted-text">Select Mahadasha (Click any planet card)</span>
+                <span id="dasha-birth-balance" class="font-mono text-xs px-3 py-1 rounded-full surface-pill accent-text font-bold">Balance at Birth</span>
+              </div>
+
+              <div id="mahadasha-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6"></div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="surface-pill rounded-2xl p-4">
+                  <h3 id="antardasha-header" class="font-serif font-bold text-base accent-text mb-1">Antardasha (Bhukti)</h3>
+                  <p id="antardasha-insight" class="text-xs muted-text mb-3">Click any Antardasha row to drill down into Pratyantardasha.</p>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                      <thead>
+                        <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                          <th class="py-2 px-2">Maha / Antar</th>
+                          <th class="py-2 px-2">Start Date</th>
+                          <th class="py-2 px-2">End Date</th>
+                          <th class="py-2 px-2">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="antardasha-table-body" class="divide-y divide-black/5 font-mono text-[11px]"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="surface-pill rounded-2xl p-4">
+                  <h3 id="pratyantar-header" class="font-serif font-bold text-base accent-text mb-1">Pratyantardasha (Sub-Sub Period)</h3>
+                  <p id="pratyantar-reading" class="text-xs muted-text mb-3">Parashari Phala based on Bhava lordship & natal placement.</p>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                      <thead>
+                        <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                          <th class="py-2 px-2">Maha / Antar / Pratyantar</th>
+                          <th class="py-2 px-2">Start Date</th>
+                          <th class="py-2 px-2">End Date</th>
+                          <th class="py-2 px-2">Days</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pratyantar-table-body" class="divide-y divide-black/5 font-mono text-[11px]"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="yogini-container" class="hidden">
+              <p class="text-xs muted-text mb-4">
+                <strong>Yogini Dasha (36-Year Cycle)</strong>: Calculated via (Janma Nakshatra + 3) mod 8. Sequence: Mangala (Moon 1y), Pingala (Sun 2y), Dhanya (Jupiter 3y), Bhramari (Mars 4y), Bhadrika (Mercury 5y), Ulka (Saturn 6y), Siddha (Venus 7y), Sankata (Rahu 8y).
+              </p>
+              <div id="yogini-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- MODULE 3: SHADBALA (6-FOLD STRENGTH) & ASHTAKAVARGA (337 BINDUS)   -->
+        <!-- ================================================================== -->
+        <section id="module-strength" class="module-section hidden flex-col gap-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-black/10">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Step 03 • Mathematical Strength</span>
+                <h2 class="font-serif text-xl font-bold">Shadbala (Six-Fold Planetary Strength)</h2>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full surface-pill font-mono accent-text font-bold">1 Rupa = 60 Virupas</span>
+            </div>
+            <div id="shadbala-bars-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-5"></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                    <th class="py-2 px-2">Graha</th>
+                    <th class="py-2 px-2">Sthana</th>
+                    <th class="py-2 px-2">Dig</th>
+                    <th class="py-2 px-2">Kala</th>
+                    <th class="py-2 px-2">Chesta</th>
+                    <th class="py-2 px-2">Naisargika</th>
+                    <th class="py-2 px-2">Drik</th>
+                    <th class="py-2 px-2">Total Rupas</th>
+                    <th class="py-2 px-2">Req. Min</th>
+                    <th class="py-2 px-2">Ratio</th>
+                  </tr>
+                </thead>
+                <tbody id="shadbala-table-body" class="divide-y divide-black/5 font-mono"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-black/10">
+              <div>
+                <h2 class="font-serif text-xl font-bold">Ashtakavarga Matrix (SAV 337 Bindus & BAV)</h2>
+                <p class="text-xs muted-text">Classical Parashari benefic contribution points across all 12 Rashis (Aries 1 to Pisces 12)</p>
+              </div>
+              <span class="px-3.5 py-1 rounded-full accent-gradient-bg text-white font-mono text-xs font-bold">Total SAV = 337 Bindus</span>
+            </div>
+
+            <div id="sav-visual-strip" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-2 mb-5"></div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-center text-xs font-mono">
+                <thead>
+                  <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                    <th class="py-2 px-2 text-left">Planet (BAV)</th>
+                    <th class="py-2 px-1">Ar</th><th class="py-2 px-1">Ta</th><th class="py-2 px-1">Ge</th><th class="py-2 px-1">Ca</th>
+                    <th class="py-2 px-1">Le</th><th class="py-2 px-1">Vi</th><th class="py-2 px-1">Li</th><th class="py-2 px-1">Sc</th>
+                    <th class="py-2 px-1">Sg</th><th class="py-2 px-1">Cp</th><th class="py-2 px-1">Aq</th><th class="py-2 px-1">Pi</th>
+                    <th class="py-2 px-2 accent-text">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="ashtakavarga-tbody" class="divide-y divide-black/5"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- MODULE 4: PARASHARI YOGAS, DOSHAS & VEDIC UPAYAS                   -->
+        <!-- ================================================================== -->
+        <section id="module-yogas" class="module-section hidden flex-col gap-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-black/10">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Step 04 • Predictive Synthesis</span>
+                <h2 class="font-serif text-xl font-bold">Parashari Raja Yogas, Mahapurusha & Dosha Scan</h2>
+              </div>
+              <span id="yoga-count-badge" class="px-3 py-1 rounded-full accent-soft-bg accent-text font-mono text-xs font-bold">
+                Evaluated
+              </span>
+            </div>
+            <div id="yogas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-black/10">
+              <div>
+                <h2 class="font-serif text-xl font-bold">Personalized Parashari Upayas & Nada Brahma Synth</h2>
+                <p class="text-xs muted-text">Life Stone (Lagna Lord), Lucky Stone (9th Lord), Benefic Stone (5th Lord), 108 Japa Counter & 432Hz/528Hz Chime</p>
+              </div>
+              <button onclick="playSacredOmTone(432)" class="px-4 py-2 rounded-full accent-gradient-bg text-white text-xs font-bold flex items-center gap-2 shadow-md hover:brightness-110">
+                <span>🔔 Sound 432Hz Sacred Nada</span>
+              </button>
+            </div>
+            <div id="remedies-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- MODULE 5: KUNDALI MILAN (36-GUNA ASHTA KOOTA MATCHMAKING)          -->
+        <!-- ================================================================== -->
+        <section id="module-milan" class="module-section hidden flex-col gap-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-black/10">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Step 05 • Relationship Compatibility</span>
+                <h2 class="font-serif text-xl font-bold">Ashta Koota Kundali Milan (36-Guna Matchmaking)</h2>
+              </div>
+              <button onclick="calculateKundaliMilan()" class="px-4 py-2 rounded-full accent-gradient-bg text-white font-bold text-xs shadow-md hover:brightness-110">
+                Compute 36-Guna Match
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+              <div class="p-4 rounded-2xl surface-pill">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-serif font-bold text-base accent-text">Partner A (Var / Groom)</h3>
+                  <button onclick="syncPartnerAFromActive()" class="text-[11px] px-3 py-1 rounded-full accent-soft-bg accent-text font-bold">Use Active Chart</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <input type="text" id="milan-a-name" value="Arjun Kulkarni" class="px-3 py-2 rounded-xl themed-input col-span-2" placeholder="Name" />
+                  <input type="date" id="milan-a-dob" value="1991-11-25" class="px-3 py-2 rounded-xl themed-input font-mono" />
+                  <input type="time" id="milan-a-tob" value="10:30" class="px-3 py-2 rounded-xl themed-input font-mono" />
+                  <input type="number" step="0.01" id="milan-a-lat" value="15.85" class="px-3 py-2 rounded-xl themed-input font-mono" placeholder="Lat" />
+                  <input type="number" step="0.01" id="milan-a-lon" value="74.50" class="px-3 py-2 rounded-xl themed-input font-mono" placeholder="Lon" />
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl surface-pill">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-serif font-bold text-base accent-text">Partner B (Vadhu / Bride)</h3>
+                  <span class="text-[11px] muted-text">Default: Pune Sample</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <input type="text" id="milan-b-name" value="Ananya Deshpande" class="px-3 py-2 rounded-xl themed-input col-span-2" placeholder="Name" />
+                  <input type="date" id="milan-b-dob" value="1994-05-18" class="px-3 py-2 rounded-xl themed-input font-mono" />
+                  <input type="time" id="milan-b-tob" value="14:15" class="px-3 py-2 rounded-xl themed-input font-mono" />
+                  <input type="number" step="0.01" id="milan-b-lat" value="18.52" class="px-3 py-2 rounded-xl themed-input font-mono" placeholder="Lat" />
+                  <input type="number" step="0.01" id="milan-b-lon" value="73.86" class="px-3 py-2 rounded-xl themed-input font-mono" placeholder="Lon" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+              <div class="p-5 rounded-3xl surface-pill flex flex-col items-center text-center">
+                <svg viewBox="0 0 180 180" class="w-40 h-40">
+                  <circle cx="90" cy="90" r="74" fill="none" stroke="rgba(180,83,9,0.15)" stroke-width="14" />
+                  <circle id="milan-gauge-arc" cx="90" cy="90" r="74" fill="none" stroke="var(--accent-primary)" stroke-width="14"
+                    stroke-dasharray="465" stroke-dashoffset="120" stroke-linecap="round" transform="rotate(-90 90 90)" />
+                  <text id="milan-score-text" x="90" y="88" text-anchor="middle" fill="var(--text-main)" font-family="Playfair Display" font-size="30" font-weight="800">27.5</text>
+                  <text x="90" y="110" text-anchor="middle" fill="var(--accent-primary)" font-family="JetBrains Mono" font-size="11" font-weight="700">OUT OF 36</text>
+                </svg>
+                <div id="milan-verdict-badge" class="mt-2 px-3 py-1 rounded-full text-xs font-bold accent-soft-bg accent-text">
+                  Uttama Milan (Highly Compatible)
+                </div>
+                <p id="milan-mangal-summary" class="text-xs muted-text mt-2 leading-relaxed"></p>
+              </div>
+
+              <div class="lg:col-span-2 overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead>
+                    <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                      <th class="py-2 px-2.5">Koota (Factor)</th>
+                      <th class="py-2 px-2.5">Partner A</th>
+                      <th class="py-2 px-2.5">Partner B</th>
+                      <th class="py-2 px-2.5">Obtained</th>
+                      <th class="py-2 px-2.5">Max</th>
+                      <th class="py-2 px-2.5">Domain</th>
+                    </tr>
+                  </thead>
+                  <tbody id="milan-koota-tbody" class="divide-y divide-black/5"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Kundali Milan Numerology Compatibility Panel -->
+            <div id="milan-numerology-box" class="mt-6 p-4 sm:p-5 rounded-2xl surface-pill border border-amber-600/25">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Ank Jyotish • Relationship Harmony</span>
+                  <h3 class="font-serif font-bold text-base">Kundali Milan Numerology Compatibility (Mulank, Bhagyank &amp; Namank)</h3>
+                </div>
+                <span id="milan-num-score-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold accent-soft-bg accent-text">Ank Score: — / 10</span>
+              </div>
+              <div id="milan-num-summary" class="text-xs muted-text mb-3 leading-relaxed"></div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs font-mono">
+                  <thead>
+                    <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                      <th class="py-1.5 px-2">Numerology Aspect</th>
+                      <th class="py-1.5 px-2">Partner A</th>
+                      <th class="py-1.5 px-2">Partner B</th>
+                      <th class="py-1.5 px-2">Harmony</th>
+                      <th class="py-1.5 px-2">Pts</th>
+                    </tr>
+                  </thead>
+                  <tbody id="milan-num-tbody" class="divide-y divide-black/5"></tbody>
+                </table>
+              </div>
+              <div id="milan-num-extra-notes" class="mt-3 pt-3 border-t border-black/10 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- MODULE 6: LIVE PLANETARY HORA, CHOGHADIYA, PANCHANG & GOCHARA      -->
+        <!-- ================================================================== -->
+        <section id="module-hora" class="module-section hidden flex-col gap-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-black/10">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Step 06 • Real-Time Muhurta</span>
+                <h2 class="font-serif text-xl font-bold">Live Planetary Hora, Choghadiya & Drik Panchang</h2>
+                <p class="text-xs muted-text">Astronomical Sunrise-to-Sunset Hora ruler, countdown & auspicious windows for selected coordinates</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <input type="date" id="hora-date-input" onchange="updateHoraModule()" class="px-3 py-1.5 rounded-full themed-input font-mono font-semibold" />
+                <button onclick="resetHoraToNow()" class="px-3.5 py-1.5 rounded-full accent-gradient-bg text-white font-bold shadow-sm hover:brightness-110">
+                  Live Now
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Hora Hero Card + Solar Times -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+              <div class="lg:col-span-2 p-5 rounded-3xl accent-soft-bg border border-amber-600/30 flex flex-col sm:flex-row items-center gap-5">
+                <div class="w-20 h-20 rounded-2xl accent-gradient-bg text-white flex items-center justify-center text-4xl font-bold shadow-lg shrink-0 animate-pulse-glow">
+                  <span id="active-hora-symbol">♃</span>
+                </div>
+                <div class="flex-1 text-center sm:text-left">
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <span id="active-hora-phase-badge" class="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full surface-pill accent-text">Day Hora #1</span>
+                    <span id="active-hora-quality" class="text-[10px] font-bold px-3 py-0.5 rounded-full accent-soft-bg accent-text">Supreme • Ati-Shubha</span>
+                  </div>
+                  <h3 id="active-hora-planet" class="font-serif text-2xl font-extrabold mt-1">Jupiter (Guru)</h3>
+                  <div id="active-hora-window" class="text-xs font-mono font-bold muted-text mt-0.5">06:30 AM – 07:30 AM</div>
+                  <p id="active-hora-activities" class="text-xs muted-text mt-2 leading-relaxed">Sacred ceremonies, investments, teaching & major launches.</p>
+                </div>
+                <div class="text-center surface-pill px-4 py-3 rounded-2xl shrink-0 min-w-[130px]">
+                  <div class="text-[10px] uppercase font-bold muted-text">Remaining</div>
+                  <div id="hora-countdown" class="font-mono text-xl font-extrabold accent-text mt-0.5">00:42:18</div>
+                  <div class="w-full bg-black/10 h-1.5 rounded-full mt-2 overflow-hidden">
+                    <div id="hora-progress-bar" class="accent-gradient-bg h-full rounded-full" style="width:35%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-3xl surface-pill flex flex-col justify-between text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-xl bg-black/5">
+                    <div class="text-[10px] muted-text font-bold">Sunrise (Suryodaya)</div>
+                    <div id="hora-sunrise" class="font-mono font-bold text-sm accent-text mt-0.5">06:42:10 AM</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-black/5">
+                    <div class="text-[10px] muted-text font-bold">Sunset (Suryasta)</div>
+                    <div id="hora-sunset" class="font-mono font-bold text-sm accent-text mt-0.5">06:01:45 PM</div>
+                  </div>
+                </div>
+                <div class="mt-2 pt-2 border-t border-black/10 flex flex-col gap-1 font-mono text-[11px]">
+                  <div id="hora-vara" class="font-bold">Vara: Friday (Shukravara)</div>
+                  <div id="hora-durations" class="muted-text">Day: 56m • Night: 64m</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Drik Panchang & Muhurta / Kalam Windows -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+              <div>
+                <h3 class="font-serif font-bold text-sm accent-text mb-2">Drik Panchang Elements</h3>
+                <div id="panchang-cards-grid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm accent-text mb-2">Auspicious & Inauspicious Kalams</h3>
+                <div id="kalams-cards-grid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+              </div>
+            </div>
+
+            <!-- 12 Day Horas & 12 Night Horas -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+              <div class="surface-pill rounded-2xl p-4">
+                <h3 class="font-serif font-bold text-base accent-text mb-2">12 Day Horas (Sunrise to Sunset)</h3>
+                <table class="w-full text-left text-xs">
+                  <thead>
+                    <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                      <th class="py-1.5 px-2">#</th>
+                      <th class="py-1.5 px-2">Hora Lord</th>
+                      <th class="py-1.5 px-2">Time Window</th>
+                    </tr>
+                  </thead>
+                  <tbody id="day-hora-tbody" class="divide-y divide-black/5"></tbody>
+                </table>
+              </div>
+
+              <div class="surface-pill rounded-2xl p-4">
+                <h3 class="font-serif font-bold text-base accent-text mb-2">12 Night Horas (Sunset to Next Sunrise)</h3>
+                <table class="w-full text-left text-xs">
+                  <thead>
+                    <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                      <th class="py-1.5 px-2">#</th>
+                      <th class="py-1.5 px-2">Hora Lord</th>
+                      <th class="py-1.5 px-2">Time Window</th>
+                    </tr>
+                  </thead>
+                  <tbody id="night-hora-tbody" class="divide-y divide-black/5"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Day & Night Choghadiya -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="surface-pill rounded-2xl p-4">
+                <h3 class="font-serif font-bold text-base accent-text mb-2">Day Choghadiya Muhurta</h3>
+                <div id="day-choghadiya-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+              </div>
+              <div class="surface-pill rounded-2xl p-4">
+                <h3 class="font-serif font-bold text-base accent-text mb-2">Night Choghadiya Muhurta</h3>
+                <div id="night-choghadiya-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Gochara (Planetary Transits over Natal Moon) -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-black/10">
+              <div>
+                <h2 class="font-serif text-xl font-bold">Live Gochara (Current Transits from Janma Rashi)</h2>
+                <p class="text-xs muted-text">Evaluates Vedha-free benefic transit houses relative to your natal Moon sign</p>
+              </div>
+              <span id="tara-bala-badge" class="px-3 py-1 rounded-full accent-soft-bg accent-text font-mono text-xs font-bold">Today's Tara Bala</span>
+            </div>
+
+            <!-- About Gochara Shastra Study Card -->
+            <div class="p-4 rounded-2xl surface-pill mb-4 text-xs leading-relaxed">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="font-serif font-extrabold text-sm accent-text">About Gochara Shastra (गोचर फल — Parashari Transit Doctrine)</span>
+                <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full accent-soft-bg accent-text">Chandra Lagna • Vedha • Tara Bala</span>
+              </div>
+              <p class="muted-text">
+                In Vedic Jyotish, <strong>Gochara</strong> (from <em>go</em> = motion/sphere, <em>chara</em> = moving) tracks real-time planetary transits counted from the <strong>Janma Rashi (Natal Moon sign)</strong>. Classical texts (*Brihat Parashara Hora Shastra*, *Phaladeepika*, and *Saravali*) emphasize three layers before declaring a transit auspicious:
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-2.5">
+                <div class="p-2.5 rounded-xl bg-black/5">
+                  <div class="font-bold accent-text">1. Classical Transit Houses</div>
+                  <p class="text-[11px] muted-text mt-0.5">Each Graha favors specific houses from Moon—e.g. Sun/Mars/Saturn in 3, 6, 11; Jupiter in 2, 5, 7, 9, 11; Venus in 1, 2, 3, 4, 5, 8, 9, 11, 12.</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-black/5">
+                  <div class="font-bold text-emerald-700 dark:text-emerald-300">2. Vedha (Transit Obstruction)</div>
+                  <p class="text-[11px] muted-text mt-0.5">A benefic transit house can be obstructed (<em>Vedha</em>) when another Graha sits in its corresponding Vedha house (except Sun–Saturn and Moon–Mercury pairs).</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-black/5">
+                  <div class="font-bold text-sky-700 dark:text-sky-300">3. Dasha & Tara Harmony</div>
+                  <p class="text-[11px] muted-text mt-0.5">Gochara acts as a trigger or modifier to your running <strong>Vimshottari Mahadasha/Antardasha</strong> and daily <strong>Tara Bala</strong> (1–9 Nakshatra cycle).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                    <th class="py-2 px-2.5">Graha</th>
+                    <th class="py-2 px-2.5">Natal Rashi</th>
+                    <th class="py-2 px-2.5">Current Transit Rashi</th>
+                    <th class="py-2 px-2.5">Degree</th>
+                    <th class="py-2 px-2.5">House from Moon</th>
+                    <th class="py-2 px-2.5">Gochara Phala & Vedha</th>
+                  </tr>
+                </thead>
+                <tbody id="gochara-tbody" class="divide-y divide-black/5"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- MODULE 7: ABOUT ME (DEDICATED PAGE VIEW)                           -->
+        <!-- ================================================================== -->
+        <section id="module-about" class="module-section hidden flex-col gap-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+              <!-- Left Column: Arched Cosmic Backdrop + Golden Offset Circle + Portrait + Floating Stats Card -->
+              <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-[360px] pt-6 pr-5">
+                  <!-- Offset Golden Sun Halo Circle -->
+                  <div class="absolute top-0 right-0 w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-[#f5c542] shadow-lg pointer-events-none"></div>
+
+                  <!-- Deep Cosmic Indigo Arched Frame -->
+                  <div class="relative z-10 w-full aspect-[4/4.6] rounded-t-full rounded-b-2xl overflow-hidden bg-gradient-to-b from-[#231147] via-[#2e1659] to-[#190c36] shadow-2xl border border-amber-500/25 flex items-end justify-center">
+                    <!-- Subtle Orbital Rings Inside Arch -->
+                    <svg viewBox="0 0 320 360" class="absolute inset-0 w-full h-full pointer-events-none">
+                      <circle cx="160" cy="145" r="78" fill="none" stroke="#f5c542" stroke-opacity="0.45" stroke-width="1.2" />
+                      <circle cx="160" cy="145" r="115" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 4" />
+                      <circle cx="160" cy="145" r="148" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" />
+                      <!-- Glowing Planetary Nodes on Orbit -->
+                      <circle cx="222" cy="98" r="4" fill="#fde047" />
+                      <circle cx="222" cy="98" r="9" fill="#fde047" fill-opacity="0.25" />
+                      <circle cx="88" cy="116" r="2.8" fill="#fbbf24" />
+                      <circle cx="110" cy="62" r="1.5" fill="#ffffff" fill-opacity="0.7" />
+                      <circle cx="245" cy="165" r="1.8" fill="#ffffff" fill-opacity="0.6" />
+                    </svg>
+
+                    <!-- Astrologer Portrait with Fallback -->
+                    <img
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=640&q=80"
+                      onerror="this.onerror=null;this.src='https://placehold.co/480x560/231147/f5c542?text=Jyotish+Acharya';"
+                      alt="Jyotish Acharya Portrait"
+                      class="relative z-10 w-[86%] h-[86%] object-cover object-top rounded-t-full select-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]"
+                    />
+                  </div>
+
+                  <!-- Floating White Credential Card (Bottom Left Overlap) -->
+                  <div class="relative sm:absolute z-20 mt-3 sm:mt-0 sm:-left-6 sm:bottom-5 bg-white text-[#1e1633] rounded-2xl px-5 py-4 shadow-[0_18px_38px_rgba(24,19,16,0.16)] border border-amber-500/20">
+                    <div class="flex items-baseline gap-2">
+                      <span class="font-sans text-xl sm:text-2xl font-extrabold text-[#c2410c]">9</span>
+                      <span class="text-xs sm:text-sm font-medium text-[#4a425d]">years teaching Jyotish</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-1.5">
+                      <span class="font-sans text-xl sm:text-2xl font-extrabold text-[#c2410c]">1,000s</span>
+                      <span class="text-xs sm:text-sm font-medium text-[#4a425d]">of charts read</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Editorial Story Copy -->
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wide muted-text">
+                  <span class="w-5 h-5 rounded-md accent-soft-bg accent-text flex items-center justify-center text-[11px]">❖</span>
+                  <span>About Astro Sangam Pro Acharya</span>
+                </div>
+
+                <h2 class="font-sans text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight leading-[1.2] text-[#1d1536] dark:text-inherit">
+                  I Was Told a Dosha Would Ruin My Life —
+                  <span class="inline box-decoration-clone border-b-[4px] border-[#f5c542] pb-0.5">
+                    Learning Parashari Astrology Changed Everything
+                  </span>
+                </h2>
+
+                <!-- Left Golden Accent Quote Callout -->
+                <blockquote class="border-l-[3.5px] border-[#f5c542] pl-4 py-1 my-1 text-sm sm:text-base font-bold leading-relaxed text-[#241b42] dark:text-inherit">
+                  In 2015, my uncle predicted that there was some Dosha in my Kundli, and told me that I won’t be able to do anything in my life.
+                </blockquote>
+
+                <div class="space-y-3.5 text-xs sm:text-sm muted-text leading-relaxed">
+                  <p>
+                    From that day, I started learning Vedic astrology and realized something surprising — the doshas in my chart actually helped me succeed. I noticed all successful people have more doshas than yogas in their charts.
+                  </p>
+                  <p>
+                    I spent 9 years studying and teaching the Parashari system, doing 1,000s of chart readings, until I could compress the essential rules into a practical path. That’s how I created <strong class="accent-text">Astro Sangam Pro Maha-Kendra</strong> — to help learners and practitioners stop wasting years on scattered techniques and start predicting reliably, faster.
+                  </p>
+                  <p class="font-semibold text-[#1d1536] dark:text-inherit">
+                    I teach Parashari Jyotish as a structured decision science, not fear-mongering or guesswork — combining D1–D60 Vargas, Vimshottari Dasha, and real-time Hora timing for clear, verifiable predictions.
+                  </p>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <button onclick="switchModule('kundali'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="px-5 py-2.5 rounded-full accent-gradient-bg text-white font-bold text-xs shadow-md hover:brightness-110 transition">
+                    ← Back to Janma Kundali
+                  </button>
+                  <button onclick="switchModule('yogas'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="px-5 py-2.5 rounded-full surface-pill font-bold text-xs accent-text hover:border-amber-600 transition">
+                    Scan Yogas & Doshas in Your Chart
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- MODULE 8: VEDIC TAROT & PRASHNA ARCANA ORACLE (DEDICATED FULL PAGE)-->
+        <!-- ================================================================== -->
+        <section id="module-tarot" class="module-section hidden flex-col gap-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10">
+            <!-- Header & Back Button -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-black/10">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-soft-bg accent-text text-[11px] font-mono font-bold mb-2">
+                  <span>✦ COMPLETE 78-CARD TAROT CODEX • GOLDEN DAWN BOOK T • WAITE • CROWLEY • JYOTISH</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  Sacred 78-Card Tarot, <span class="accent-text italic">Angel &amp; Energy Oracle Cards</span>
+                </h2>
+                <p class="text-xs sm:text-sm muted-text mt-1">
+                  Full 78-Card Deck (22 Major Arcana + 56 Minor Arcana across Wands/Agni, Cups/Jala, Swords/Vayu & Pentacles/Prithvi) mapped to Vedic Grahas, 36 Zodiacal Decans (Drekkanas), Kabbalistic Paths & Classical Literature.
+                </p>
+              </div>
+              <button onclick="switchModule('kundali'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="px-4 py-2 rounded-full surface-pill font-bold text-xs accent-text hover:border-amber-600 transition shrink-0">
+                ← Back to Janma Kundali
+              </button>
+            </div>
+
+            <!-- Tarot Sub-Navigation Tabs (Oracle Spread | 78-Card Encyclopedia | Classical Books & Working) -->
+            <div class="flex flex-wrap items-center gap-2 mb-6">
+              <button onclick="setTarotSubTab('oracle')" id="tarot-tab-oracle" class="px-4 py-2 rounded-full text-xs font-bold accent-gradient-bg text-white shadow-sm transition">
+                ✦ Live 78-Card Prashna Spread
+              </button>
+              <button onclick="setTarotSubTab('encyclopedia')" id="tarot-tab-encyclopedia" class="px-4 py-2 rounded-full text-xs font-bold surface-pill opacity-85 hover:opacity-100 transition">
+                📖 Full 78-Card Codex & Decan Explorer
+              </button>
+              <button onclick="setTarotSubTab('literature')" id="tarot-tab-literature" class="px-4 py-2 rounded-full text-xs font-bold surface-pill opacity-85 hover:opacity-100 transition">
+                🏛️ How Tarot Works • Classical Books & Kabbalah-Jyotish Study
+              </button>
+              <button onclick="setTarotSubTab('angel')" id="tarot-tab-angel" class="px-4 py-2 rounded-full text-xs font-bold surface-pill opacity-85 hover:opacity-100 transition">
+                👼 Angel Guidance Oracle
+              </button>
+              <button onclick="setTarotSubTab('energy')" id="tarot-tab-energy" class="px-4 py-2 rounded-full text-xs font-bold surface-pill opacity-85 hover:opacity-100 transition">
+                ⚡ Energy Flow Oracle
+              </button>
+              <button onclick="setTarotSubTab('mydeck')" id="tarot-tab-mydeck" class="px-4 py-2 rounded-full text-xs font-bold surface-pill opacity-85 hover:opacity-100 transition">
+                🗂️ My Decks
+              </button>
+            </div>
+
+            <!-- SUB-VIEW A: INTERACTIVE LIVE TAROT SPREAD -->
+            <div id="tarot-view-oracle">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 mb-7">
+                <div class="lg:col-span-5">
+                  <label class="block text-[11px] font-bold muted-text mb-1">Your Prashna Intention / Question</label>
+                  <input type="text" id="tarot-question-input" placeholder="e.g., What guidance do the stars & cards hold for my career & Dasha?"
+                    class="w-full px-4 py-2.5 rounded-2xl themed-input text-xs sm:text-sm font-medium" />
+                </div>
+
+                <div class="lg:col-span-4">
+                  <label class="block text-[11px] font-bold muted-text mb-1">Sacred Spread Layout (78-Card Deck)</label>
+                  <select id="tarot-spread-select" onchange="drawTarotSpread()" class="w-full px-3.5 py-2.5 rounded-2xl themed-input text-xs sm:text-sm font-bold accent-text cursor-pointer">
+                    <option value="3" selected>3-Card Spread (Past • Present • Future)</option>
+                    <option value="1">1-Card Daily Prashna Guidance</option>
+                    <option value="5">5-Card Pancha-Tattva Elemental Cross</option>
+                    <option value="7">7-Card Sapta-Graha Chakra Alignment</option>
+                    <option value="10">10-Card Classical Celtic Cross (Waite/Golden Dawn)</option>
+                  </select>
+                </div>
+
+                <div class="lg:col-span-3 flex items-end gap-2">
+                  <button onclick="drawTarotSpread(true)" class="flex-1 py-2.5 px-4 rounded-2xl accent-gradient-bg text-white font-bold text-xs sm:text-sm shadow-md hover:brightness-110 transition">
+                    ✦ Shuffle 78 Cards
+                  </button>
+                  <button onclick="revealAllTarotCards()" class="py-2.5 px-3.5 rounded-2xl surface-pill font-bold text-xs accent-text hover:border-amber-600 transition" title="Flip All Cards">
+                    Reveal All
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive 3D Tarot Cards Stage -->
+              <div id="tarot-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center"></div>
+
+              <!-- Combined Jyotish & Tarot Synthesis Box -->
+              <div id="tarot-synthesis-box" class="mt-8 p-5 sm:p-6 rounded-3xl surface-pill">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-mono font-bold uppercase tracking-wider accent-text">✦ Combined Jyotish, Decan & Tarot Synthesis</span>
+                  <span id="tarot-active-lagna-tag" class="text-[11px] font-mono muted-text">Aligned with your Active Kundali</span>
+                </div>
+                <p id="tarot-synthesis-text" class="text-xs sm:text-sm muted-text leading-relaxed">
+                  Click any face-down mystical card above to flip it open and decode its planetary archetype, Zodiacal Decan (Drekkana), Kabbalistic Path, and actionable guidance.
+                </p>
+              </div>
+            </div>
+
+            <!-- SUB-VIEW B: COMPLETE 78-CARD CODEX & ENCYCLOPEDIA -->
+            <div id="tarot-view-encyclopedia" class="hidden flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl surface-pill">
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  <button onclick="filterTarotCodex('ALL')" data-codex-filter="ALL" class="codex-filter-btn px-3 py-1.5 rounded-full font-bold accent-gradient-bg text-white">All 78 Cards</button>
+                  <button onclick="filterTarotCodex('Major')" data-codex-filter="Major" class="codex-filter-btn px-3 py-1.5 rounded-full font-bold surface-pill">22 Major Arcana</button>
+                  <button onclick="filterTarotCodex('Wands')" data-codex-filter="Wands" class="codex-filter-btn px-3 py-1.5 rounded-full font-bold surface-pill">🔥 14 Wands (Agni)</button>
+                  <button onclick="filterTarotCodex('Cups')" data-codex-filter="Cups" class="codex-filter-btn px-3 py-1.5 rounded-full font-bold surface-pill">💧 14 Cups (Jala)</button>
+                  <button onclick="filterTarotCodex('Swords')" data-codex-filter="Swords" class="codex-filter-btn px-3 py-1.5 rounded-full font-bold surface-pill">⚔️ 14 Swords (Vayu)</button>
+                  <button onclick="filterTarotCodex('Pentacles')" data-codex-filter="Pentacles" class="codex-filter-btn px-3 py-1.5 rounded-full font-bold surface-pill">🪙 14 Pentacles (Prithvi)</button>
+                </div>
+                <input type="text" id="tarot-codex-search" oninput="renderTarotCodexGrid()" placeholder="Search card, Graha, Rashi, Decan..." class="px-3.5 py-1.5 rounded-full themed-input text-xs w-full sm:w-64" />
+              </div>
+
+              <div id="tarot-codex-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- SUB-VIEW C: DEEP ACADEMIC & ESOTERIC STUDY OF TAROT WORKING & BOOKS -->
+            <div id="tarot-view-angel" class="hidden"></div>
+            <div id="tarot-view-energy" class="hidden"></div>
+            <div id="tarot-view-mydeck" class="hidden"></div>
+
+            <div id="tarot-view-literature" class="hidden flex-col gap-6">
+              <!-- Architecture & Working Principles -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-3xl surface-pill">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider accent-text">01 • Structural Architecture</span>
+                  <h3 class="font-serif text-lg font-extrabold mt-1">78-Card Sacred Matrix</h3>
+                  <p class="text-xs muted-text mt-2 leading-relaxed">
+                    <strong>22 Major Arcana (Atouts / Trumps):</strong> Represent universal karmic archetypes, the 22 Hebrew letters, and the 22 connecting paths on the Kabbalistic <em>Etz Chaim</em> (Tree of Life).<br/><br/>
+                    <strong>56 Minor Arcana:</strong> Divided into 4 Elemental Suits (Wands = Agni/Fire, Cups = Jala/Water, Swords = Vayu/Air, Pentacles = Prithvi/Earth), comprising 40 Pip cards (Ace–10 mapped to the 10 Sephiroth & 36 Zodiacal Decans/Drekkanas) and 16 Court Cards (King, Queen, Knight, Page).
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-3xl surface-pill">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider accent-text">02 • How Tarot Works</span>
+                  <h3 class="font-serif text-lg font-extrabold mt-1">Synchronicity & Prashna Shastra</h3>
+                  <p class="text-xs muted-text mt-2 leading-relaxed">
+                    <strong>Carl Jung’s Acausal Connecting Principle:</strong> In <em>Synchronicity (1952)</em>, Jung demonstrated that shuffling and drawing symbolic archetypes mirrors the querent's subconscious psyche at a precise moment in time.<br/><br/>
+                    <strong>Parashari Prashna Parallel:</strong> Just as Vedic <em>Prashna Kundali</em> casts a horary chart for the exact instant a question arises (<em>Nimitta</em>), Tarot acts as a visual mirror of prevailing planetary <em>Tattvas</em> and <em>Dasha</em> currents—revealing trajectories rather than rigid fatalism.
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-3xl surface-pill">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider accent-text">03 • Golden Dawn Book T</span>
+                  <h3 class="font-serif text-lg font-extrabold mt-1">36 Zodiacal Decans (D3 Drekkana)</h3>
+                  <p class="text-xs muted-text mt-2 leading-relaxed">
+                    Under the Hermetic Order of the Golden Dawn’s <em>Liber T</em>, every Minor Arcana Pip from <strong>2 to 10</strong> corresponds to an exact <strong>10° Zodiacal Decan</strong> (matching Vedic <em>D3 Drekkana</em>) ruled by one of the 7 classical Chaldean planets:<br/><br/>
+                    • <strong>Aces:</strong> Pure root of the 4 Elements<br/>
+                    • <strong>2–10 Pips:</strong> 36 Decans (3 per Rashi × 12 Rashis)<br/>
+                    • <strong>Court Cards:</strong> Elemental sub-quadrants of the Zodiac.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Foundational Books & Classical Literature Grid -->
+              <div>
+                <h3 class="font-serif text-xl font-extrabold accent-text mb-3">Foundational Books & Classical Tarot Scholarship</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                  <div class="p-4 rounded-2xl surface-pill">
+                    <div class="font-mono text-[10px] font-bold accent-text">1781 • ANTOINE COURT DE GÉBELIN</div>
+                    <h4 class="font-serif font-bold text-base mt-0.5">Le Monde Primitif (Vol. VIII)</h4>
+                    <p class="muted-text mt-1.5 leading-relaxed">First treatise linking the 22 Tarot Trumps to ancient Egyptian Hermetic wisdom and the 22 letters of the sacred alphabet, transforming gaming cards into an esoteric philosophical system.</p>
+                  </div>
+
+                  <div class="p-4 rounded-2xl surface-pill">
+                    <div class="font-mono text-[10px] font-bold accent-text">1856 • ÉLIPHAS LÉVI</div>
+                    <h4 class="font-serif font-bold text-base mt-0.5">Dogme et Rituel de la Haute Magie</h4>
+                    <p class="muted-text mt-1.5 leading-relaxed">Systematically codified the 1-to-1 correspondence between the 22 Major Arcana, the 22 Hebrew letters (<em>Aleph</em> to <em>Tav</em>), and the 22 Paths of the Kabbalistic Tree of Life.</p>
+                  </div>
+
+                  <div class="p-4 rounded-2xl surface-pill">
+                    <div class="font-mono text-[10px] font-bold accent-text">1888 • MATHERS & WESTCOTT</div>
+                    <h4 class="font-serif font-bold text-base mt-0.5">Liber T: The Book of the Tarot</h4>
+                    <p class="muted-text mt-1.5 leading-relaxed">The Hermetic Order of the Golden Dawn’s core manuscript assigning astrological signs, planets, Kabbalistic Sephiroth, and all 36 Chaldean Zodiacal Decans to every single card of the 78-card deck.</p>
+                  </div>
+
+                  <div class="p-4 rounded-2xl surface-pill">
+                    <div class="font-mono text-[10px] font-bold accent-text">1910 • ARTHUR EDWARD WAITE</div>
+                    <h4 class="font-serif font-bold text-base mt-0.5">The Pictorial Key to the Tarot</h4>
+                    <p class="muted-text mt-1.5 leading-relaxed">Accompanied Pamela Colman Smith’s iconic Rider-Waite-Smith deck—revolutionizing Tarot by illustrating full narrative scenes on all 56 Minor Arcana cards for intuitive divination.</p>
+                  </div>
+
+                  <div class="p-4 rounded-2xl surface-pill">
+                    <div class="font-mono text-[10px] font-bold accent-text">1944 • ALEISTER CROWLEY & FRIEDA HARRIS</div>
+                    <h4 class="font-serif font-bold text-base mt-0.5">The Book of Thoth (Egyptian Tarot)</h4>
+                    <p class="muted-text mt-1.5 leading-relaxed">Deep synthesis of Qabalah, astrology, alchemy, and comparative mythology; gave every Minor Arcana Pip its Golden Dawn esoteric title (e.g., <em>Lord of Dominion</em>, <em>Lord of Peace</em>).</p>
+                  </div>
+
+                  <div class="p-4 rounded-2xl surface-pill">
+                    <div class="font-mono text-[10px] font-bold accent-text">1980 • RACHEL POLLACK & SALLIE NICHOLS</div>
+                    <h4 class="font-serif font-bold text-base mt-0.5">Seventy-Eight Degrees of Wisdom & Jung</h4>
+                    <p class="muted-text mt-1.5 leading-relaxed">Bridged classical occult symbolism with Jungian depth psychology, presenting the Major Arcana as the <em>Fool’s Journey</em> of individuation and spiritual self-realization.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ================================================================== -->
+        <!-- MODULE 10: VEDIC NUMEROLOGY (ANK JYOTISH, MULANK, BHAGYANK & GRID) -->
+        <!-- ================================================================== -->
+        <section id="module-numerology" class="module-section hidden flex-col gap-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-black/10">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Step 10 • Numerology</span>
+                <h2 class="font-serif text-xl font-bold">Vedic Numerology Calculator (Mulank, Bhagyank &amp; Namank)</h2>
+                <p class="text-xs muted-text">Single-digit Vedic reduction (1–9) mapped to Grahas, Compound Numbers &amp; 3×3 Grid</p>
+              </div>
+              <button type="button" onclick="syncNumerologyFromActiveChart()" class="px-3.5 py-1.5 rounded-full accent-gradient-bg text-white font-bold text-xs shadow-sm hover:brightness-110">
+                ↻ Sync Active Chart
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6 text-xs">
+              <div>
+                <label class="block text-[11px] font-semibold muted-text mb-1">Full Name (for Namank)</label>
+                <input type="text" id="num-name-input" oninput="calculateVedicNumerology()" class="w-full px-3.5 py-2 rounded-xl themed-input text-sm font-medium" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold muted-text mb-1">Date of Birth</label>
+                <input type="date" id="num-dob-input" onchange="calculateVedicNumerology()" class="w-full px-3.5 py-2 rounded-xl themed-input text-sm font-mono" />
+              </div>
+              <div class="flex items-end">
+                <button type="button" onclick="calculateVedicNumerology()" class="w-full py-2.5 px-4 rounded-xl accent-gradient-bg text-white font-bold text-sm shadow-md hover:brightness-110">
+                  Calculate Numerology
+                </button>
+              </div>
+            </div>
+
+            <div id="numerology-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="p-4 rounded-2xl surface-pill">
+                <h3 class="font-serif font-bold text-base accent-text mb-1">3×3 Vedic Number Grid</h3>
+                <p class="text-xs muted-text mb-3">Counts occurrences of digits 1–9 from DOB (Day, Month, Year) plus Mulank &amp; Bhagyank.</p>
+                <div id="numerology-grid-3x3" class="grid grid-cols-3 gap-2.5 max-w-xs mx-auto"></div>
+              </div>
+
+              <div class="p-4 rounded-2xl surface-pill">
+                <h3 class="font-serif font-bold text-base accent-text mb-1">Letter-by-Letter Namank Breakdown</h3>
+                <p class="text-xs muted-text mb-3">Standard A–Z (1–9) Vedic letter values summed to a single-digit Ank.</p>
+                <div id="numerology-letter-breakdown" class="text-xs font-mono space-y-2 max-h-60 overflow-y-auto"></div>
+              </div>
+            </div>
+
+            <!-- Year-wise grids: Mahadasha (solid) and Antardasha (ring) per birthday year, theme-aware -->
+            <style>
+              #num-yearwise-panel .nyw-legend span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--text-main);border-radius:999px;background:var(--accent-soft);border:1px solid var(--glass-border)}
+              #num-yearwise-panel .nyw-legend span::before{content:"";width:12px;height:12px;border-radius:50%;box-sizing:border-box}
+              #num-yearwise-panel .nyw-lg-m::before{background:var(--accent-primary)}
+              #num-yearwise-panel .nyw-lg-a::before{background:transparent;border:2px solid var(--accent-primary)}
+              #num-yearwise-panel select{padding:5px 10px;border-radius:10px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);font-weight:600;font-family:inherit;outline:none}
+              #num-yearwise-panel select:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px var(--accent-soft)}
+              #num-yearwise-grids{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+              #num-yearwise-grids .nyw-card{border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--text-main);border-radius:16px;overflow:hidden;box-shadow:inset 0 1px 0 var(--glass-highlight);transition:transform .2s,box-shadow .2s,border-color .2s}
+              #num-yearwise-grids .nyw-card:hover{transform:translateY(-2px);border-color:var(--accent-primary);box-shadow:0 8px 22px -10px var(--accent-glow)}
+              #num-yearwise-grids .nyw-head{background:var(--accent-soft);color:var(--text-main);text-align:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:11.5px;padding:9px 4px;line-height:1.4;border-bottom:1px solid var(--glass-border)}
+              #num-yearwise-grids .nyw-card.nyw-cur{border:1.5px solid var(--accent-primary);box-shadow:0 0 0 3px var(--accent-soft),0 8px 24px -10px var(--accent-glow)}
+              #num-yearwise-grids .nyw-card.nyw-cur .nyw-head{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:var(--bg-primary);border-bottom-color:transparent}
+              #num-yearwise-grids .nyw-body{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+              #num-yearwise-grids .nyw-cell{height:40px;border-right:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;gap:3px;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--text-muted);background:transparent}
+              #num-yearwise-grids .nyw-cell:nth-child(3n){border-right:0}
+              #num-yearwise-grids .nyw-cell:nth-child(n+7){border-bottom:0}
+              #num-yearwise-grids .nyw-cell.has7,#num-yearwise-grids .nyw-cell.has2{color:var(--accent-primary)}
+              #num-yearwise-grids .nyw-dot{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;box-sizing:border-box;font-size:11px;font-weight:800}
+              #num-yearwise-grids .nyw-m{background:var(--accent-primary);color:var(--bg-primary)}
+              #num-yearwise-grids .nyw-a{background:var(--bg-primary);color:var(--accent-primary);border:2px solid var(--accent-primary)}
+            </style>
+            <div id="num-yearwise-panel" class="mt-6 p-4 sm:p-5 rounded-2xl surface-pill">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-serif font-bold text-base accent-text">Year-wise Grids (Birthday to Birthday)</h3>
+                  <div class="nyw-legend mt-1.5 flex gap-1"><span class="nyw-lg-m">Mahadasha</span><span class="nyw-lg-a">Antardasha</span></div>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold">Select Year Range:
+                  <select id="nyw-from" onchange="renderNumYearGrids()"></select>
+                  <select id="nyw-to" onchange="renderNumYearGrids()"></select>
+                </div>
+              </div>
+              <div id="num-yearwise-grids"></div>
+            </div>
+
+            <!-- Numerology Dasha System (45-Year Maha Dasha, Birthday-Weekday Antar Dasha & Pratyantar Dasha) -->
+            <div id="numerology-dasha-panel" class="mt-6 p-4 sm:p-5 rounded-2xl surface-pill border border-amber-600/25">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Ank Dasha System • 45-Year Cycle (1–9)</span>
+                  <h3 class="font-serif font-bold text-base">Vedic Numerology Dasha System (Maha Dasha, Antar Dasha &amp; Pratyantar Dasha)</h3>
+                  <p class="text-xs muted-text">Maha Dasha runs 1–9 years per number starting from Mulank (45-year cycle). Antar Dasha tracks each birthday year via Birth Day + Birth Month + Year + Birthday Weekday reduced to 1–9, and Pratyantar Dasha subdivides each Antar period into 9 sub-phases.</p>
+                </div>
+                <span id="num-active-personal-year" class="px-3 py-1 rounded-full text-xs font-mono font-bold accent-gradient-bg text-white">Active Period: —</span>
+              </div>
+
+              <div class="mb-4 p-3 rounded-2xl bg-black/5 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="font-bold accent-text">Birthday-Year Antar Dasha Timeline (Arkah Method: Moolank + Birth Month + Year + Weekday)</span>
+                  <span id="num-bday-antar-summary" class="font-mono text-[11px] muted-text"></span>
+                </div>
+                <div id="num-bday-antar-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2"></div>
+              </div>
+
+              <div id="numerology-dasha-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs mb-5"></div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-black/10">
+                <div class="p-3.5 rounded-2xl bg-black/5">
+                  <h4 id="num-antar-header" class="font-serif font-bold text-sm accent-text mb-1">Antar Dasha (Sub-Period)</h4>
+                  <p class="text-[11px] muted-text mb-2.5">Click any Antar Dasha row to view its Pratyantar Dasha breakdown.</p>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs font-mono">
+                      <thead>
+                        <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                          <th class="py-1.5 px-2">Maha / Antar</th>
+                          <th class="py-1.5 px-2">Graha</th>
+                          <th class="py-1.5 px-2">Start</th>
+                          <th class="py-1.5 px-2">End</th>
+                        </tr>
+                      </thead>
+                      <tbody id="num-antar-tbody" class="divide-y divide-black/5"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-black/5">
+                  <h4 id="num-pratyantar-header" class="font-serif font-bold text-sm accent-text mb-1">Pratyantar Dasha (Sub-Sub Period)</h4>
+                  <p id="num-pratyantar-note" class="text-[11px] muted-text mb-2.5">Fine-grained timing within the selected Antar Dasha.</p>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs font-mono">
+                      <thead>
+                        <tr class="border-b border-black/10 text-[10px] uppercase muted-text">
+                          <th class="py-1.5 px-2">Pratyantar</th>
+                          <th class="py-1.5 px-2">Graha</th>
+                          <th class="py-1.5 px-2">Start</th>
+                          <th class="py-1.5 px-2">End</th>
+                        </tr>
+                      </thead>
+                      <tbody id="num-pratyantar-tbody" class="divide-y divide-black/5"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Name Compatibility with DOB, Name Correction & Mobile Number Compatibility with DOB -->
+            <div id="numerology-compatibility-panel" class="mt-6 p-4 sm:p-5 rounded-2xl surface-pill border border-amber-600/25">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Name &amp; Mobile Alignment • DOB Sync</span>
+                  <h3 class="font-serif font-bold text-base">Name Compatibility with DOB, Name Correction &amp; Mobile Number Analysis</h3>
+                  <p class="text-xs muted-text">Checks harmony of Name (Namank) and Mobile Number with Mulank &amp; Bhagyank, and suggests spelling adjustments toward friendly numbers.</p>
+                </div>
+                <span id="num-mobile-score-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold accent-soft-bg accent-text">Mobile Ank: —</span>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4 text-xs">
+                <div class="p-4 rounded-2xl bg-black/5">
+                  <h4 class="font-serif font-bold text-sm accent-text mb-2">1. Name Compatibility &amp; Name Correction</h4>
+                  <div id="num-name-compat-body" class="space-y-2 leading-relaxed"></div>
+                  <div id="num-name-correction-box" class="mt-3 pt-3 border-t border-black/10 space-y-1.5"></div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-black/5">
+                  <h4 class="font-serif font-bold text-sm accent-text mb-2">2. Mobile Number Compatibility with DOB</h4>
+                  <div class="mb-2.5">
+                    <label class="block text-[11px] font-semibold muted-text mb-1">Mobile Number</label>
+                    <input type="tel" id="num-mobile-input" oninput="calculateVedicNumerology()" placeholder="e.g., 9876543210" class="w-full px-3.5 py-2 rounded-xl themed-input text-sm font-mono" />
+                  </div>
+                  <div id="num-mobile-compat-body" class="space-y-2 leading-relaxed"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE: CELEBRITY BIRTH CHART LIBRARY -->
+        <section id="module-celebrities" class="module-section hidden flex-col gap-5">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+              <div><span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Reference Library</span>
+                <h2 class="font-serif text-2xl font-bold">Celebrity Birth Charts</h2>
+                <p class="muted-text text-sm mt-1">Search Indian and international public figures, import cards from <code class="font-mono text-xs accent-text">Parashara_Jyotish_Celebrity_Charts.html</code>, and load any chart into the Kundali calculator.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer px-3.5 py-2 rounded-full accent-gradient-bg text-white text-xs font-bold shadow-sm hover:brightness-110 transition">
+                  <span>📂 Import Parashara HTML Cards</span>
+                  <input id="celebrity-html-import" type="file" accept=".html,.htm,.json" onchange="importCelebrityCardsFromFile(event)" class="hidden" />
+                </label>
+                <span id="celebrity-count" class="surface-pill rounded-full px-3 py-1.5 text-xs font-bold">0 profiles</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="celebrity-search" type="search" oninput="renderCelebrityList()" placeholder="Search name, city or category…" class="themed-input rounded-xl px-3.5 py-3 text-sm sm:col-span-2" />
+              <select id="celebrity-category" onchange="renderCelebrityList()" class="themed-input rounded-xl px-3.5 py-3 text-sm"><option value="all">All categories</option><option>Bollywood</option><option>Cricket & Sports</option><option>Politics & History</option><option>Business & Science</option><option>Music & Arts</option><option>International</option></select>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2 text-[11px]"><span class="surface-pill rounded-full px-3 py-1.5">● Reported time: source-listed</span><span class="surface-pill rounded-full px-3 py-1.5">● Unknown time: noon placeholder</span><span class="surface-pill rounded-full px-3 py-1.5">Portraits: reusable Wikimedia Commons photos when available</span></div>
+          </div>
+          <div id="celebrity-time-notice" class="hidden rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm"></div>
+          <div id="celebrity-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+          <div class="glass-panel rounded-2xl p-4 text-xs muted-text leading-relaxed"><strong class="accent-text">Accuracy note:</strong> This is a curated public-figure reference library, not literally every celebrity. Portraits load from Wikimedia Commons when a matching openly licensed image is available; missing portraits remain initials placeholders. If a reliable birth time is not available, 12:00 is used only as a calculation placeholder; Lagna, houses, divisional charts and time-sensitive yogas should not be treated as verified. Birthplace coordinates and timezone are approximate city-level reference values. Verify source records before serious research.</div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Ephemeris Diagnostic & Verification Modal -->
+  <div id="ephemeris-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-3xl w-full p-6 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-black/10 mb-3">
+        <div>
+          <h3 class="font-serif text-lg font-bold accent-text">Drik Siddhanta Ephemeris Diagnostic Report</h3>
+          <p class="text-xs muted-text">Shows exact JD, GMST, RAMC (LST), Obliquity, Tropical vs Sidereal Nirayana Longitudes & Speed</p>
+        </div>
+        <button onclick="closeEphemerisModal()" class="px-3.5 py-1.5 rounded-full surface-pill text-xs font-bold">✕ Close</button>
+      </div>
+      <div id="ephemeris-modal-body" class="text-xs font-mono space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Graha / Planetary Longitudes Full Details Popup Modal -->
+  <div id="graha-detail-modal" onclick="if(event.target===this)closeGrahaDetailModal()" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-black/10 mb-4">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest accent-text">Planetary Longitudes • Full Graha Report</span>
+          <h3 id="graha-modal-title" class="font-serif text-xl font-extrabold accent-text mt-0.5">Graha Details</h3>
+          <p id="graha-modal-subtitle" class="text-xs muted-text mt-0.5">Sidereal & Tropical coordinates, dignity, avastha & drishti</p>
+        </div>
+        <button type="button" onclick="closeGrahaDetailModal()" class="px-3.5 py-1.5 rounded-full surface-pill text-xs font-bold shrink-0">✕ Close</button>
+      </div>
+      <div id="graha-modal-switcher" class="flex flex-wrap gap-1.5 mb-4"></div>
+      <div id="graha-modal-body" class="text-xs space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Cursor Hover Popup Window for Kundali Houses -->
+  <div id="bhava-hover-popup" class="hidden fixed z-50 pointer-events-none w-[320px] sm:w-[370px] max-w-[92vw] glass-panel rounded-2xl p-4 shadow-2xl transition-opacity duration-150"></div>
+
+  <!-- Cursor Hover Prompt Popup for Planetary Longitudes -->
+  <div id="planetary-hover-popup" class="hidden fixed z-50 pointer-events-none glass-panel rounded-xl px-3.5 py-2 shadow-2xl border border-amber-500/40 text-xs font-bold accent-text flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full accent-gradient-bg"></span>
+    <span id="planetary-hover-text">Click here to get details</span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="glass-panel px-4 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-xs font-bold">
+      <span class="w-2.5 h-2.5 rounded-full accent-gradient-bg"></span>
+      <span id="toast-message">Updated.</span>
+    </div>
+  </div>
+
+  <script src="js2/script03.js?v=6"></script>
+
+<!-- Magic wand cursor + energy tail (touch devices and reduced-motion users are skipped) -->
+<style id="magic-wand">
+  @media (hover:hover) and (pointer:fine){body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cline x1='6' y1='6' x2='27' y2='27' stroke='%232c2823' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='6' y1='6' x2='12' y2='12' stroke='%23e9c58f' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M5 0l1.3 3.7L10 5 6.3 6.3 5 10 3.7 6.3 0 5l3.7-1.3z' fill='%23f0c690' stroke='%23a76327' stroke-width='.6'/%3E%3C/svg%3E") 5 5,auto}}
+  #magic-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}
+  @media print{#magic-canvas{display:none!important}}
+</style>
+<script id="magic-wand-js">
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var c=document.createElement('canvas');c.id='magic-canvas';document.body.appendChild(c);
+  var x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),ps=[],lx=null,ly=null,run=false,hue=36;
+  function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  rs();addEventListener('resize',rs);
+  function add(px,py){
+    ps.push({x:px,y:py,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8+.25,r:Math.random()*3+1.6,l:1,d:.018+Math.random()*.02,h:hue+Math.random()*24-12,s:Math.random()<.22});
+    if(ps.length>260)ps.shift()}
+  addEventListener('mousemove',function(e){
+    var px=e.clientX,py=e.clientY;
+    if(lx!==null){var dx=px-lx,dy=py-ly,n=Math.min(Math.ceil(Math.hypot(dx,dy)/6),14);for(var i=0;i<n;i++)add(lx+dx*i/n,ly+dy*i/n)}
+    add(px,py);lx=px;ly=py;hue=20+((hue-20+.8)%32);
+    if(!run){run=true;requestAnimationFrame(tick)}},{passive:true});
+  document.addEventListener('mouseleave',function(){lx=ly=null});
+  function star(px,py,r){x.beginPath();for(var i=0;i<8;i++){var a=i*Math.PI/4,rr=i%2?r*.35:r;x.lineTo(px+Math.cos(a)*rr,py+Math.sin(a)*rr)}x.closePath();x.fill()}
+  function tick(){
+    x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+    for(var i=ps.length-1;i>=0;i--){var p=ps[i];p.l-=p.d;if(p.l<=0){ps.splice(i,1);continue}
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.012;
+      var a=p.l,r=p.r*(.4+p.l*.9);
+      x.fillStyle='hsla('+p.h+',95%,'+(55+p.l*20)+'%,'+(a*.55)+')';
+      if(p.s){star(p.x,p.y,r*2.4)}else{var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,r*3);g.addColorStop(0,'hsla('+p.h+',100%,75%,'+a*.9+')');g.addColorStop(1,'hsla('+p.h+',100%,50%,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,r*3,0,6.283);x.fill()}}
+    x.globalCompositeOperation='source-over';
+    if(ps.length)requestAnimationFrame(tick);else{run=false;x.clearRect(0,0,W,H)}}
+})();
+</script>
+
+<style id="num-blank-style">
+  #module-numerology .num-blank-card{display:none;text-align:center;padding:26px 18px;border:1.5px dashed rgba(167,99,39,.45);border-radius:20px;background:#fbf4ea;color:#6b5744;font-size:14px;margin-bottom:20px}
+  #module-numerology.num-blank .num-blank-card{display:block}
+  #module-numerology.num-blank :is(#numerology-summary-cards,#numerology-dasha-panel,#numerology-compatibility-panel,.num-res-grid){display:none!important}
+  #akh-yr .ta{margin-left:8px;border:1px solid #a76327;background:#fffaf0;color:#a76327;border-radius:99px;padding:3px 10px;font:700 11px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+  #akh-yr .phs{text-align:center;margin:-8px 0 14px;font-size:13px}#akh-yr .ph-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}@media(max-width:620px){#akh-yr .ph-g{grid-template-columns:1fr}}
+  #akh-yr .ph-b{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1.5px dashed #dcc9a8;border-radius:16px;background:rgba(251,247,238,.6);opacity:.8}#akh-yr .ph-b small{display:block;font-size:11px;color:#8a735c}
+</style>
+<script id="num-blank-js">
+(function(){
+  window.syncNumerologyFromActiveChart=function(){};
+  function init(){
+    var m=document.getElementById('module-numerology');if(!m)return;
+    var n=document.getElementById('num-name-input'),d=document.getElementById('num-dob-input');if(!n||!d)return;
+    var grid=document.getElementById('numerology-letter-breakdown');
+    if(grid&&grid.closest('.grid'))grid.closest('.grid').classList.add('num-res-grid');
+    var card=document.createElement('div');card.className='num-blank-card';card.innerHTML='<b>Your numerology details are blank.</b><br>Enter your name and date of birth above to reveal your Mulank, Bhagyank, 3×3 grid, Dasha timeline and name &amp; mobile checks.';
+    var sc=document.getElementById('numerology-summary-cards');if(sc)sc.parentNode.insertBefore(card,sc);
+    function upd(){m.classList.toggle('num-blank',!(n.value.trim()||d.value))}
+    function clear(){n.value='';d.value='';var mo=document.getElementById('num-mobile-input');if(mo)mo.value='';[].forEach.call(m.querySelectorAll('.ak-dob select'),function(x){x.value=''});if(typeof calculateVedicNumerology==='function')try{calculateVedicNumerology()}catch(e){}upd()}
+    clear();setTimeout(clear,400);window.addEventListener('load',function(){setTimeout(clear,300)});
+    ['input','change','click'].forEach(function(ev){m.addEventListener(ev,function(){setTimeout(upd,60)})});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<script id="home-btn-place">
+(function(){
+  function place(){
+    var B=document.body,cat=B.getAttribute('data-ak-cat'),bk=document.getElementById('akh-back');if(!cat||!bk)return;
+    var t=cat==='yearly'?document.querySelector('.yh'):document.getElementById('top-controls');
+    if(t&&t.parentNode&&t.nextSibling!==bk)t.parentNode.insertBefore(bk,t.nextSibling)}
+  new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:['data-ak-cat']});
+  place();
+})();
+</script>
+<!-- 3D PEACOCKS (home screen only). Includes three.js r160, MIT License, (c) 2010-2023 three.js authors -->
+<style>.akpk{position:fixed;left:0;bottom:0;z-index:40;pointer-events:none}@media print{.akpk{display:none!important}}</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js2/script04.js?v=6"></script>
+<script src="js2/feather-sky.js?v=1"></script>
+
+
+</body>
+</html>
